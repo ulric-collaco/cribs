@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#501a2b">
+  <meta name="description" content="Explore Vasai’s Christmas cribs, find your nearest stop and collect stamps in your Crib Passport.">
+  <title>Vasai Christmas Crib Trail</title>
+  <link rel="stylesheet" href="assets/maplibre-gl.css">
+  <link rel="stylesheet" href="app.css">
+  <script defer src="assets/maplibre-gl.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="style.js"></script>
+  <script defer src="maps.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#directory">Skip to crib listings</a>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-title">
+        <p>Christmas in Vasai</p>
+        <h1>Vasai Crib Trail</h1>
+      </div>
+      <button type="button" data-view="passport" class="top-passport"></button>
+    </div>
+  </header>
+  <main id="explorer" data-view="explore">
+    <section class="map-panel" aria-label="Crib map">
+      <div id="map" aria-label="Interactive map of Vasai crib locations"></div>
+      <div class="map-grain" aria-hidden="true"></div>
+      <div class="map-ribbon"><span class="ribbon-star" aria-hidden="true">✦</span> <span id="map-count">Crib map</span></div>
+      <div class="map-tools">
+        <button id="locate" type="button" class="tool location-tool" aria-label="Use my location"></button>
+        <button id="reset-map" type="button" class="tool" aria-label="Show all mapped cribs"></button>
+      </div>
+      <p id="map-location-status" class="map-location-status" hidden></p>
+      <p id="map-error" class="map-error" hidden>Map unavailable. Choose a crib from the list to open its Google Maps link.</p>
+      <details class="map-credits">
+        <summary aria-label="Map credits">i</summary>
+        <p><a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> · © <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">Fix the map</a></p>
+      </details>
+    </section>
+
+    <section id="directory" class="directory" aria-label="Crib directory">
+      <div id="browse-panel">
+        <div class="panel-heading">
+          <h2>Find a crib</h2>
+          <button type="button" id="sort-nearby" class="nearby"></button>
+        </div>
+        <p id="location-status" class="notice" role="status" hidden></p>
+        <label class="search-box"><span aria-hidden="true" id="search-icon"></span><input id="search" type="search" placeholder="Search cribs or villages" aria-label="Search cribs or villages" autocomplete="off"></label>
+        <div class="zones" id="zones" aria-label="Filter by zone"></div>
+        <p id="result-count" class="result-count" aria-live="polite"></p>
+        <ul id="crib-list" class="crib-list"></ul>
+      </div>
+      <div id="passport-panel" hidden>
+        <div class="passport-cover">
+          <div class="passport-cover-text">
+            <p>Christmas in Vasai · 2026</p>
+            <h2 id="passport-title" tabindex="-1">Crib Passport</h2>
+            <p id="passport-progress"></p>
+            <progress id="passport-bar" max="40" value="0" aria-label="Crib Passport progress"></progress>
+          </div>
+        </div>
+        <p id="passport-note" class="passport-note">Mark a crib as visited to collect a stamp. Your passport is saved in this browser.</p>
+        <ul id="stamps" class="stamps" aria-label="Collected stamps"></ul>
+        <button class="primary passport-explore" type="button" data-view="list">Find a crib</button>
+      </div>
+      <div id="detail-panel" hidden aria-labelledby="detail-name">
+        <div class="detail-top">
+          <button id="back" type="button" class="back"></button>
+          <p id="detail-zone"></p>
+        </div>
+        <h2 id="detail-name" tabindex="-1"></h2>
+        <p id="detail-note" class="notice detail-notice" hidden></p>
+        <a id="pin-source" class="pin-source" target="_blank" rel="noopener noreferrer" hidden>View the archived crib guide</a>
+        <p id="detail-location" class="notice detail-notice" role="status" hidden></p>
+        <section id="route" class="route" hidden aria-label="Directions">
+          <div class="route-heading">
+            <h3>Directions</h3>
+            <button id="close-route" type="button" class="close-route" aria-label="Close directions"></button>
+          </div>
+          <div class="travel-modes" id="travel-modes" aria-label="Travel mode"></div>
+          <p id="route-status" role="status"></p>
+          <ol id="steps" class="route-steps"></ol>
+          <p class="route-source">Routes by <a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener">OSRM / FOSSGIS</a> · <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">Fix the map</a></p>
+        </section>
+        <div class="detail-actions">
+          <button id="directions" type="button" class="primary"></button>
+          <a id="google" class="secondary" target="_blank" rel="noopener noreferrer"></a>
+          <button id="visit" type="button" class="stamp-button"></button>
+        </div>
+        <div id="shared-pins" class="shared-pins" hidden></div>
+      </div>
+    </section>
+  </main>
+  <nav class="bottom-nav" aria-label="Crib trail views">
+    <button type="button" data-view="explore" aria-current="page"></button>
+    <button type="button" data-view="list"></button>
+    <button type="button" data-view="passport"></button>
+  </nav>
+  <p id="announce" class="sr-only" role="status"></p>
+  <noscript>Turn on JavaScript to open the crib trail.</noscript>
+</body>
+</html>
