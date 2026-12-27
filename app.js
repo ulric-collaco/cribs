@@ -7,17 +7,19 @@
     church: '<path d="M12 2v4m-2-2h4M7 11l5-5 5 5v10H7zM7 13l-4 3v5h4m10-8 4 3v5h-4m-7 0v-4a2 2 0 0 1 4 0v4"/><path d="M12 11h.01"/>',
     expand: '<path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/>',
     search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>',
-    star: '<path d="M12 2.5c1.3 6 3.1 7.8 9.5 9.5-6.4 1.7-8.2 3.5-9.5 9.5C10.6 15.5 8.8 13.7 2.5 12c6.3-1.7 8.1-3.5 9.5-9.5Z" fill="currentColor" stroke="none"/>',
     check: '<path d="m5 12 4 4L19 6"/>',
     right: '<path d="m9 6 6 6-6 6"/>',
     left: '<path d="m14 6-6 6 6 6"/>',
-    route: '<path d="m3 11 18-8-8 18-2-8z"/>',
+    down: '<path d="m6 9 6 6 6-6"/>',
+    share: '<path d="M12 15V2m-4 4 4-4 4 4M7 9H5v12h14V9h-2"/>',
+    copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
     external: '<path d="M13 4h7v7m0-7-9 9m7 1v5H5V6h5"/>',
     close: '<path d="m6 6 12 12M18 6 6 18"/>',
     pin: '<path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/>'
   };
   const icon = Object.fromEntries(Object.entries(paths).map(([key, path]) => [key,
     `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`]));
+  icon.star = '<img class="icon crib-star" src="/assets/crib-star.png" width="21" height="21" alt="">';
   const $ = (selector) => document.querySelector(selector);
   const iconLabel = (element, name, label = "") => {
     element.innerHTML = icon[name];
@@ -30,79 +32,138 @@
     return node;
   };
   const cribs = window.cribs;
+  const lightSpots = window.christmasLights;
   const explorer = $("#explorer");
   const directory = $("#directory");
+  const sheetToggle = $("#map-sheet-toggle");
   const search = $("#search");
   const list = $("#crib-list");
-  const routePanel = $("#route");
   const desktop = matchMedia("(min-width: 800px)");
   const storageKey = "vasai-crib-trail.passport.2026";
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   let storageAvailable = true;
   let visited = new Set();
   try {
-    const saved = JSON.parse(localStorage.getItem(storageKey) ?? localStorage.getItem("unexplored-vasai.crib-passport.2026") ?? "[]");
-    if (Array.isArray(saved)) visited = new Set(saved.filter(id => cribs.some(crib => crib.id === id)));
+    const saved = JSON.parse(localStorage.getItem(storageKey) ?? "[]");
+    if (Array.isArray(saved)) {
+      // Pimpalbhat Sangadbhat and R.V. Rose Gardens share one stop.
+      const currentIds = saved.map(id => id === 31 ? 15 : id);
+      visited = new Set(currentIds.filter(id => cribs.some(crib => crib.id === id)));
+    }
   } catch { storageAvailable = false; }
-  let zone = 0;
   let view = "explore";
   let previous = view;
   let selected = null;
-  let mode = "foot";
+  let selectedLight = null;
   let sortByDistance = false;
   let locationState = "off";
   let position = null;
   let locationWatch = null;
-  let locationIntent = null;
+  let pendingNearby = false;
   let locationMessage = "";
-  let request = null;
-  let requestStarted = 0;
+  let sheetDrag = null;
+  let ignoreSheetClick = false;
 
-  const map = window.trailMaps.createMap(selectCrib, icon);
+  const map = window.trailMaps.createMap(selectCrib, selectLightSpot, icon, collapseMapSheet);
   const distance = window.trailMaps.distance;
   const distanceText = (meters) => meters < 1000 ? `${Math.round(meters)} m` : `${(meters / 1000).toFixed(1)} km`;
   const listText = (count, singular, plural) => `${count} ${count === 1 ? singular : plural}`;
   const canLocate = () => locationState === "inside" && position;
-  const isRoutable = (crib) => Boolean(crib?.coords && !crib.archived);
+  const hasPin = (crib) => Boolean(crib?.coords);
   const announcement = (message) => { $("#announce").textContent = message; };
+  const matchesSearch = (crib, query) =>
+    [crib.name, ...(crib.aliases ?? [])].some(name => name.toLowerCase().includes(query));
 
-  function renderBrowse(fit = false) {
+  function cribPhoto(photo, alt = "") {
+    const image = element("img", "", "crib-photo");
+    image.alt = alt;
+    image.loading = "lazy";
+    image.decoding = "async";
+    image.src = photo.src;
+    return image;
+  }
+
+  function setSheetExpanded(expanded, animate = false) {
+    explorer.classList.toggle("sheet-snap", animate);
+    explorer.classList.toggle("sheet-expanded", expanded);
+    sheetToggle.setAttribute("aria-expanded", String(expanded));
+    sheetToggle.setAttribute("aria-controls", {detail: "detail-panel", lights: "lights-detail"}[view] || "browse-panel");
+    sheetToggle.setAttribute("aria-label", expanded ? "Collapse map panel" : "Expand map panel");
+    if (!expanded) directory.scrollTop = 0;
+  }
+
+  function collapseMapSheet() {
+    if (!desktop.matches && explorer.classList.contains("sheet-expanded")) setSheetExpanded(false, true);
+  }
+
+  function finishSheetDrag(event) {
+    if (event.pointerId !== sheetDrag?.pointerId) return;
+    const {moved, startY} = sheetDrag;
+    sheetDrag = null;
+    if (!moved) return;
+    ignoreSheetClick = true;
+    const delta = event.clientY - startY;
+    const expanded = event.type === "pointerup" && Math.abs(delta) >= 28
+      ? delta < 0 : explorer.classList.contains("sheet-expanded");
+    setSheetExpanded(expanded, true);
+    directory.style.removeProperty("--sheet-drag-height");
+  }
+
+  function syncMapSheet(reset = false) {
+    const focused = ["explore", "detail", "lights"].includes(view);
+    const changed = explorer.classList.contains("map-focused") !== focused;
+    explorer.classList.toggle("map-focused", focused);
+    if (changed || reset) setSheetExpanded(focused && (view === "detail" || view === "lights"));
+    return changed;
+  }
+
+  function renderBrowse(focus) {
+    if (syncMapSheet()) map.resize();
     const query = search.value.trim().toLowerCase();
-    const matches = cribs.filter(crib => (!zone || crib.zone === zone) && crib.name.toLowerCase().includes(query));
+    const matches = cribs.filter(crib => matchesSearch(crib, query));
     const withDistance = Boolean(sortByDistance && canLocate());
-    const distances = new Map(withDistance ? matches.filter(isRoutable).map(crib => [crib.id, distance(position, crib.coords)]) : []);
+    const distances = new Map(withDistance ? matches.filter(hasPin).map(crib => [crib.id, distance(position, crib.coords)]) : []);
     if (withDistance) matches.sort((a, b) => (distances.get(a.id) ?? Infinity) - (distances.get(b.id) ?? Infinity) || a.id - b.id);
+    else matches.sort((a, b) => Number(Boolean(b.photo)) - Number(Boolean(a.photo)));
     const pins = matches.filter(crib => crib.coords);
-    const archivedCount = pins.filter(crib => crib.archived).length;
-    const published = listText(pins.length - archivedCount, "crib on map", "cribs on map");
-    $("#map-count").textContent = archivedCount ? `${published} · ${archivedCount} archived` : published;
+    const mapEntries = view === "detail" ? cribs : matches;
     $("#result-count").textContent = matches.length
       ? `${listText(matches.length, "crib", "cribs")}${withDistance ? " · nearest first (straight-line distance)" : ""}`
-      : "No cribs found. Try another name or zone.";
+      : "No cribs found. Try another name.";
     $("#sort-nearby").setAttribute("aria-pressed", String(withDistance));
     list.replaceChildren(...matches.map(crib => {
       const item = element("li");
       const button = element("button", "", "crib-row");
       button.type = "button";
       const stamped = visited.has(crib.id);
-      const sign = element("span", "", `row-sign${stamped ? " visited" : ""}`);
       const copy = element("span", "", "row-copy");
-      sign.innerHTML = icon[stamped ? "check" : crib.coords ? "star" : "pin"];
-      const metadata = [`Zone ${crib.zone}`];
+      const metadata = [];
       if (distances.has(crib.id)) metadata.push(distanceText(distances.get(crib.id)));
       if (!crib.coords) metadata.push("Pin pending");
-      if (crib.archived) metadata.push(`Archived pin · ${crib.archived.year}`);
       if (stamped) metadata.push("Visited");
-      copy.append(element("strong", crib.name), element("small", metadata.join(" · ")));
-      button.append(sign, copy);
-      const arrow = element("span");
-      arrow.innerHTML = icon.right;
-      button.append(arrow);
+      copy.append(element("strong", crib.name));
+      if (metadata.length) copy.append(element("small", metadata.join(" · ")));
+      if (crib.photo) {
+        item.className = "crib-photo-item";
+        button.append(cribPhoto(crib.photo), copy);
+      } else {
+        const sign = element("span", "", `row-sign${stamped ? " visited" : ""}`);
+        sign.innerHTML = icon[stamped ? "check" : crib.coords ? "star" : "pin"];
+        const arrow = element("span");
+        arrow.innerHTML = icon.right;
+        button.append(sign, copy, arrow);
+      }
       button.addEventListener("click", () => selectCrib(crib.id, view));
       item.append(button);
       return item;
     }));
-    map.sync(matches, selected?.id, visited);
-    if (fit && pins.length) map.fit(pins.map(crib => crib.coords), 15);
+    // Keep every crib on the map while viewing a stop, even after a search.
+    map.sync(mapEntries, selected?.id, visited);
+    if (focus === "nearby" && withDistance) {
+      map.fit([position, ...pins.slice(0, 4).map(crib => crib.coords)], 15.5);
+    } else if (focus === "matches" && pins.length) {
+      map.fit(pins.map(crib => crib.coords), 15);
+    }
   }
 
   function renderPassport() {
@@ -130,50 +191,69 @@
     $("#browse-panel").hidden = !["explore", "list"].includes(next);
     $("#passport-panel").hidden = next !== "passport";
     $("#detail-panel").hidden = next !== "detail";
+    $("#lights-detail").hidden = next !== "lights";
+    $("#back").hidden = next !== "detail";
+    $("#lights-back").hidden = next !== "lights";
     for (const tab of document.querySelectorAll(".bottom-nav [data-view]")) {
-      if (tab.dataset.view === (next === "detail" ? previous : next)) tab.setAttribute("aria-current", "page");
+      const activeTab = next === "detail" || next === "lights" ? previous : next;
+      if (tab.dataset.view === activeTab) tab.setAttribute("aria-current", "page");
       else tab.removeAttribute("aria-current");
     }
+    syncMapSheet(true);
     directory.scrollTop = 0;
     window.scrollTo(0, 0);
     map.resize();
     if (focus && next === "passport") $("#passport-title").focus({preventScroll: true});
     if (focus && next === "detail") $("#detail-name").focus({preventScroll: true});
+    if (focus && next === "lights") $("#light-name").focus({preventScroll: true});
   }
 
-  function openView(next) {
-    stopRoute();
+  function openView(next, focus) {
     selected = null;
+    selectedLight = null;
     if (next === "passport") renderPassport();
     setView(next, true);
-    renderBrowse();
+    renderBrowse(focus);
   }
 
   function renderVisit() {
     const stamped = visited.has(selected.id);
-    iconLabel($("#visit"), stamped ? "check" : "passport", stamped ? "Visited · remove stamp" : "Mark as visited");
-    $("#visit").setAttribute("aria-pressed", String(stamped));
+    $("#visit").checked = stamped;
+    iconLabel($("#visit-label"), stamped ? "check" : "passport", stamped ? "Visited · remove stamp" : "Mark as visited");
+  }
+
+  function selectLightSpot(spot) {
+    if (view === "explore" || view === "list") previous = view;
+    selected = null;
+    selectedLight = spot;
+    iconLabel($("#lights-back"), "left", previous === "list" ? "Crib list" : "Explore");
+    $("#light-name").textContent = spot.name;
+    const location = $("#light-location");
+    const [lng, lat] = spot.coords;
+    location.href = `https://www.google.com/maps/search/?api=1&query=${lat}%2C${lng}`;
+    iconLabel(location, "external", "Open location");
+    setView("lights", true);
+    renderBrowse();
+    map.fit([...spot.outline, ...(spot.nearbyWater ?? [])], 18.6);
   }
 
   function selectCrib(id, from) {
     const fromDetail = view === "detail";
-    stopRoute();
     if (!fromDetail) previous = from;
     selected = cribs.find(crib => crib.id === id);
     if (!selected) return;
     iconLabel($("#back"), "left", previous === "passport" ? "Passport" : previous === "list" ? "Crib list" : "Explore");
-    $("#detail-zone").textContent = `Zone ${selected.zone}`;
     $("#detail-name").textContent = selected.name;
     const note = selected.issue || selected.placeNote;
     $("#detail-note").hidden = !note;
     $("#detail-note").textContent = note || "";
-    $("#pin-source").hidden = !selected.archived;
-    $("#pin-source").href = selected.archived?.source || "#";
+    const photos = $("#crib-photos");
+    const gallery = selected.photo ? [selected.photo, ...(selected.gallery ?? [])] : [];
+    photos.hidden = gallery.length === 0;
+    photos.replaceChildren(...gallery.map(photo => cribPhoto(photo, photo.alt || selected.name)));
     $("#google").href = selected.maps;
-    const mapsLabel = selected.archived ? "View archived pin in Google Maps"
-      : selected.coords ? "Open in Google Maps" : "Search the area in Google Maps";
+    const mapsLabel = selected.coords ? "Open location" : "Search the area";
     iconLabel($("#google"), "external", mapsLabel);
-    $("#directions").hidden = !isRoutable(selected);
     const shared = $("#shared-pins");
     const key = window.trailMaps.pointKey(selected.coords);
     const colocated = key ? cribs.filter(crib => crib !== selected && window.trailMaps.pointKey(crib.coords) === key) : [];
@@ -187,30 +267,83 @@
     renderVisit();
     renderLocation();
     // The selected crib may come from the passport while an earlier search filter is active.
-    if ((zone && selected.zone !== zone) || !selected.name.toLowerCase().includes(search.value.trim().toLowerCase())) {
-      search.value = "";
-      setZone(0, false);
-    }
+    if (!matchesSearch(selected, search.value.trim().toLowerCase())) search.value = "";
     setView("detail", true);
     renderBrowse();
-    if (selected.coords) map.focus(selected.coords);
+    if (selected.coords) map.focusCrib(selected.coords, !desktop.matches);
   }
 
-  function setZone(next, fit = true) {
-    zone = next;
-    for (const button of $("#zones").children) button.setAttribute("aria-pressed", String(Number(button.dataset.zone) === zone));
-    renderBrowse(fit);
+  function openSharedStop() {
+    const params = new URLSearchParams(window.location.search);
+    const spot = lightSpots.find(entry => entry.id === params.get("lights"));
+    const crib = cribs.find(entry => String(entry.id) === params.get("crib"));
+    if (spot) selectLightSpot(spot);
+    else if (crib) selectCrib(crib.id, "explore");
+    return Boolean(spot || crib);
+  }
+
+  function renderShareCode(createCode, text) {
+    const code = createCode(0, "M");
+    code.addData(text);
+    code.make();
+    const count = code.getModuleCount();
+    const canvas = $("#share-code");
+    const margin = 4;
+    const scale = 6;
+    canvas.width = canvas.height = (count + margin * 2) * scale;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#132c24";
+    for (let row = 0; row < count; row++) {
+      for (let col = 0; col < count; col++) {
+        if (code.isDark(row, col)) ctx.fillRect((col + margin) * scale, (row + margin) * scale, scale, scale);
+      }
+    }
+  }
+
+  async function showShare() {
+    const stop = view === "lights" ? selectedLight : view === "detail" ? selected : null;
+    const url = new URL($('link[rel="canonical"]').href);
+    if (stop) url.searchParams.set(view === "lights" ? "lights" : "crib", stop.id);
+    $("#share-title").textContent = `Share ${stop?.name ?? "Vasai Cribs"}`;
+    $("#share-url").value = url.href;
+    $("#share-status").textContent = "";
+    const canvas = $("#share-code");
+    canvas.width = canvas.height = 240;
+    canvas.hidden = false;
+    $("#share-dialog").showModal();
+    try {
+      const {default: createCode} = await import("./assets/qrcode-generator.js");
+      if ($("#share-url").value === url.href) renderShareCode(createCode, url.href);
+    } catch {
+      if ($("#share-url").value !== url.href) return;
+      canvas.hidden = true;
+      $("#share-status").textContent = "QR code unavailable. You can still copy the link.";
+    }
+  }
+
+  async function copyShareLink() {
+    const input = $("#share-url");
+    const text = input.value;
+    try {
+      await navigator.clipboard.writeText(text);
+      if (input.value === text) $("#share-status").textContent = "Link copied.";
+    } catch {
+      if (input.value !== text) return;
+      input.focus();
+      input.select();
+      $("#share-status").textContent = "Link selected. Copy it to share.";
+    }
   }
 
   function renderLocation() {
     const busy = locationState === "working";
-    for (const id of ["#locate", "#sort-nearby"]) $(id).disabled = busy;
+    $("#sort-nearby").disabled = busy;
     iconLabel($("#sort-nearby"), "locate", busy ? "Locating…" : "Near me");
-    iconLabel($("#directions"), "route", busy && locationIntent === "route" ? "Locating…" : "Directions");
-    $("#directions").disabled = busy || locationState === "outside";
-    const showDetail = isRoutable(selected) && (!canLocate() || locationMessage);
+    const showDetail = hasPin(selected) && Boolean(locationMessage);
     $("#detail-location").hidden = !showDetail;
-    $("#detail-location").textContent = locationMessage || (selected?.coords && !canLocate() ? "Directions use your location within the Vasai trail area." : "");
+    $("#detail-location").textContent = locationMessage;
     $("#location-status").hidden = !locationMessage;
     $("#location-status").textContent = locationMessage;
     $("#map-location-status").hidden = !locationMessage;
@@ -221,12 +354,11 @@
     position = null;
     sortByDistance = false;
     map.showLocation(null);
-    stopRoute();
   }
 
   function handlePosition({coords}) {
     const wasInside = locationState === "inside";
-    const intent = locationIntent;
+    const requestedNearby = pendingNearby;
     const fix = [coords.longitude, coords.latitude];
     if (coords.accuracy > 350) {
       clearLocationFix();
@@ -235,26 +367,24 @@
     } else if (!window.trailMaps.inTrailArea(fix)) {
       clearLocationFix();
       locationState = "outside";
-      locationIntent = null;
-      locationMessage = "You’re outside the Vasai trail area. You can still browse the map and use Google Maps links.";
+      pendingNearby = false;
+      locationMessage = "You’re outside the Vasai trail area. You can still browse the map and open stop locations.";
     } else {
       position = fix;
       locationState = "inside";
       locationMessage = "";
-      locationIntent = null;
-      sortByDistance = intent === "nearby" || sortByDistance;
+      pendingNearby = false;
+      sortByDistance = requestedNearby || sortByDistance;
       map.showLocation(position);
-      if (intent === "nearby") openView("list");
-      if (intent === "center") map.focus(position, 15);
-      if (intent === "route" && selected && view === "detail") calculateRoute();
+      if (requestedNearby) openView("explore", "nearby");
     }
     renderLocation();
-    if (!wasInside || intent || !canLocate() || sortByDistance && view === "list") renderBrowse();
+    if (!wasInside || requestedNearby || !canLocate() || sortByDistance && ["explore", "list"].includes(view)) renderBrowse();
     if (locationState === "outside") announcement(locationMessage);
   }
 
   function handleLocationError(error) {
-    locationIntent = null;
+    pendingNearby = false;
     clearLocationFix();
     if (locationWatch !== null) navigator.geolocation.clearWatch(locationWatch);
     locationWatch = null;
@@ -267,19 +397,20 @@
     announcement(locationMessage);
   }
 
-  function useLocation(intent) {
+  function useNearby() {
     if (!navigator.geolocation || !isSecureContext) {
       handleLocationError({code: 0});
       locationMessage = "Location needs a secure website (HTTPS) or the local preview.";
       return renderLocation();
     }
     if (canLocate()) {
-      if (intent === "nearby") { sortByDistance = true; return openView("list"); }
-      if (intent === "center") return map.focus(position, 15);
-      return calculateRoute();
+      sortByDistance = !sortByDistance;
+      openView("explore", sortByDistance ? "nearby" : undefined);
+      if (!sortByDistance) map.reset();
+      return;
     }
     if (locationWatch !== null) navigator.geolocation.clearWatch(locationWatch);
-    locationIntent = intent;
+    pendingNearby = true;
     locationState = "working";
     locationMessage = "Finding your location…";
     renderLocation();
@@ -287,143 +418,73 @@
       {enableHighAccuracy: true, maximumAge: 10000, timeout: 12000});
   }
 
-  function stopRoute() {
-    request?.abort();
-    request = null;
-    routePanel.hidden = true;
-    if (selected) $("#directions").hidden = !isRoutable(selected);
-    map.drawRoute(null);
-    $("#steps").replaceChildren();
-  }
-
-  function instruction(step, destination, gap) {
-    const {type, modifier, exit} = step.maneuver;
-    const direction = modifier?.replace("uturn", "U-turn");
-    const road = step.name ? ` onto ${step.name}` : "";
-    const along = step.name ? ` on ${step.name}` : "";
-    if (type === "depart") return `Start${along}`;
-    if (type === "arrive") return gap >= 10 ? `Mapped route ends ${distanceText(gap)} from the crib pin` : `Reach the pin for ${destination}`;
-    if (modifier === "uturn") return `Make a U-turn${along}`;
-    if (["roundabout", "rotary"].includes(type)) return exit ? `At the roundabout, take exit ${exit}${road}` : "Enter the roundabout";
-    if (["roundabout turn", "exit roundabout", "exit rotary"].includes(type)) return `Exit the roundabout${road}`;
-    if (type === "fork") return `Keep ${modifier?.includes("left") ? "left" : "right"} at the fork${road}`;
-    if (type === "on ramp" || type === "off ramp") return `Take the ${direction || "next"} ramp${road}`;
-    if (type === "merge") return `Merge${direction ? ` ${direction}` : ""}${road}`;
-    if (type === "end of road") return `At the end of the road, turn ${direction || "ahead"}${road}`;
-    if (type === "turn" && modifier !== "straight") return `Turn ${direction || "ahead"}${road}`;
-    if (type === "new name") return `Continue${road}`;
-    return `Continue${along}`;
-  }
-
-  function showSteps(route, place, gap) {
-    const items = route.legs.flatMap(leg => leg.steps).map(step => {
-      const item = element("li");
-      const button = element("button");
-      button.type = "button";
-      const copy = element("span", instruction(step, place.name, gap));
-      if (step.distance > 0) copy.append(element("small", distanceText(step.distance)));
-      button.append(copy);
-      button.addEventListener("click", () => {
-        map.focus(step.maneuver.location, 17);
-        if (!desktop.matches) window.scrollTo({top: 0});
-      });
-      item.append(button);
-      return item;
-    });
-    $("#steps").replaceChildren(...items);
-  }
-
-  async function calculateRoute() {
-    if (!canLocate() || !isRoutable(selected)) return;
-    const start = position;
-    const place = selected;
-    const travelMode = mode;
-    stopRoute();
-    const ticket = new AbortController();
-    request = ticket;
-    const status = $("#route-status");
-    routePanel.hidden = false;
-    $("#directions").hidden = true;
-    status.textContent = "Finding a route…";
-    for (const button of $("#travel-modes").children) button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
-    if (view === "detail" && !desktop.matches) routePanel.scrollIntoView({block: "start"});
-    try {
-      const delay = Math.max(0, 1100 - (performance.now() - requestStarted));
-      if (delay) await new Promise(resolve => setTimeout(resolve, delay));
-      if (ticket.signal.aborted || !canLocate()) return;
-      requestStarted = performance.now();
-      const endpoints = window.cribRoutingEndpoints || {
-        foot: "https://routing.openstreetmap.de/routed-foot/route/v1/driving/",
-        car: "https://routing.openstreetmap.de/routed-car/route/v1/driving/"
-      };
-      const api = `${endpoints[travelMode]}${start.join(",")};${place.coords.join(",")}?steps=true&overview=full&geometries=geojson&generate_hints=false`;
-      const timer = setTimeout(() => ticket.abort("timeout"), 12000);
-      let result;
-      try {
-        const response = await fetch(api, {signal: ticket.signal});
-        if (!response.ok) throw new Error("Route request failed");
-        result = await response.json();
-      } finally { clearTimeout(timer); }
-      if (request !== ticket || !canLocate()) return;
-      const route = result.routes?.[0];
-      if (result.code !== "Ok" || !route?.geometry || !route.legs?.length) throw new Error("No route found");
-      const coordinates = route.geometry.coordinates;
-      const first = coordinates?.[0];
-      const last = coordinates?.at(-1);
-      if (!first || !last) throw new Error("Route has no mapped endpoints");
-      const snap = Math.max(distance(place.coords, last), result.waypoints?.at(-1)?.distance ?? 0);
-      const startSnap = Math.max(distance(start, first), result.waypoints?.[0]?.distance ?? 0);
-      if (snap > 35) {
-        status.textContent = `The nearest mapped ${travelMode === "car" ? "road" : "path"} is ${distanceText(snap)} from the crib pin. ${travelMode === "car" ? "Try Walk or open Google Maps." : "Open Google Maps for another route."}`;
-        return;
-      }
-      if (startSnap > 120) {
-        status.textContent = "Your location is too far from the mapped route. Move to a road or path and try again.";
-        return;
-      }
-      const snapNote = snap >= 10 ? ` · Ends ${distanceText(snap)} from the crib pin` : "";
-      status.textContent = `${distanceText(route.distance)} · about ${Math.max(1, Math.round(route.duration / 60))} min${snapNote}`;
-      map.drawRoute(route.geometry);
-      showSteps(route, place, snap);
-    } catch {
-      if (request === ticket) status.textContent = "Directions aren’t available for this stop right now. Try another travel mode or open Google Maps.";
-    } finally {
-      if (request === ticket) request = null;
-    }
-  }
-
   for (const button of document.querySelectorAll(".bottom-nav button, .top-passport")) {
     const [name, label] = {explore: ["map", "Map"], list: ["list", "Crib list"], passport: ["passport", "Passport"]}[button.dataset.view];
     iconLabel(button, name, label);
   }
-  for (let number = 0; number <= 4; number++) {
-    const button = element("button", number ? `Zone ${number}` : "All zones");
-    button.type = "button";
-    button.dataset.zone = number;
-    button.addEventListener("click", () => setZone(number));
-    $("#zones").append(button);
-  }
-  for (const [key, label] of [["foot", "Walk"], ["car", "Drive"]]) {
-    const button = element("button", label);
-    button.type = "button";
-    button.dataset.mode = key;
-    button.addEventListener("click", () => { mode = key; calculateRoute(); });
-    $("#travel-modes").append(button);
-  }
-  iconLabel($("#locate"), "locate");
   iconLabel($("#reset-map"), "expand");
+  iconLabel($("#share-map"), "share");
+  iconLabel($("#share-close"), "close");
+  iconLabel($("#share-copy"), "copy", "Copy link");
   iconLabel($("#search-icon"), "search");
-  iconLabel($("#close-route"), "close");
+  const lightsToggle = $("#lights-toggle");
+  const lightsList = $("#lights-list");
+  const lightsChevron = element("span");
+  iconLabel(lightsChevron, "down");
+  lightsToggle.append(lightsChevron);
+  lightsToggle.addEventListener("click", () => {
+    const expanded = lightsList.hidden;
+    lightsList.hidden = !expanded;
+    lightsToggle.setAttribute("aria-expanded", String(expanded));
+  });
+  lightsList.replaceChildren(...lightSpots.map(spot => {
+    const item = element("li");
+    const button = element("button");
+    button.type = "button";
+    button.append(spot.name);
+    const arrow = element("span");
+    iconLabel(arrow, "right");
+    button.append(arrow);
+    button.addEventListener("click", () => selectLightSpot(spot));
+    item.append(button);
+    return item;
+  }));
+  $("#lights-guide").hidden = lightSpots.length === 0;
   document.querySelectorAll("button[data-view]").forEach(button => button.addEventListener("click", () => openView(button.dataset.view)));
-  $("#locate").addEventListener("click", () => useLocation("center"));
-  $("#sort-nearby").addEventListener("click", () => useLocation("nearby"));
-  $("#directions").addEventListener("click", () => useLocation("route"));
+  $("#sort-nearby").addEventListener("click", useNearby);
+  sheetToggle.addEventListener("pointerdown", event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    ignoreSheetClick = false;
+    sheetDrag = {pointerId: event.pointerId, startY: event.clientY, height: directory.offsetHeight, moved: false};
+    sheetToggle.setPointerCapture(event.pointerId);
+  });
+  sheetToggle.addEventListener("pointermove", event => {
+    if (event.pointerId !== sheetDrag?.pointerId) return;
+    const delta = event.clientY - sheetDrag.startY;
+    if (!sheetDrag.moved && Math.abs(delta) < 7) return;
+    sheetDrag.moved = true;
+    explorer.classList.remove("sheet-snap");
+    directory.style.setProperty("--sheet-drag-height", `${sheetDrag.height - delta}px`);
+  });
+  for (const eventName of ["pointerup", "pointercancel", "lostpointercapture"]) {
+    sheetToggle.addEventListener(eventName, finishSheetDrag);
+  }
+  sheetToggle.addEventListener("click", event => {
+    if (ignoreSheetClick && event.detail !== 0) {
+      ignoreSheetClick = false;
+      return;
+    }
+    setSheetExpanded(!explorer.classList.contains("sheet-expanded"), true);
+  });
   $("#back").addEventListener("click", () => openView(previous));
-  $("#close-route").addEventListener("click", () => { stopRoute(); $("#directions").focus(); });
-  $("#reset-map").addEventListener("click", () => { search.value = ""; openView("explore"); setZone(0); });
-  $("#visit").addEventListener("click", () => {
+  $("#lights-back").addEventListener("click", () => openView(previous));
+  $("#reset-map").addEventListener("click", () => { search.value = ""; sortByDistance = false; openView("explore"); map.reset(); });
+  $("#share-map").addEventListener("click", showShare);
+  $("#share-copy").addEventListener("click", copyShareLink);
+  $("#visit").addEventListener("change", event => {
     const id = selected.id;
-    if (!visited.delete(id)) visited.add(id);
+    if (event.currentTarget.checked) visited.add(id);
+    else visited.delete(id);
     try { localStorage.setItem(storageKey, JSON.stringify([...visited])); storageAvailable = true; }
     catch { storageAvailable = false; }
     renderVisit();
@@ -431,8 +492,46 @@
     renderBrowse();
     announcement(visited.has(id) ? `Stamp collected for ${selected.name}.` : `Stamp removed for ${selected.name}.`);
   });
-  search.addEventListener("input", () => renderBrowse(true));
+
+  if (typeof navigator.vibrate === "function") {
+    const coarsePointer = matchMedia("(pointer: coarse)");
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    const touchControls = [
+      "button[data-view]", ".marker", ".crib-row", ".stamps button", "#shared-pins button",
+      "#lights-toggle", "#lights-list button", "#lights-back", "#light-location",
+      "#visit", "#back", "#google",
+      "#sort-nearby", "#reset-map", ".maplibregl-ctrl-group button",
+      "#share-map", "#share-close", "#share-copy", "#map-sheet-toggle"
+    ].join(", ");
+    document.addEventListener("click", event => {
+      if (!event.isTrusted || !event.detail || event.defaultPrevented || reducedMotion.matches) return;
+      const touch = event.pointerType === "touch" || (!event.pointerType && coarsePointer.matches);
+      if (!touch || !(event.target instanceof Element)) return;
+      const control = event.target.closest(touchControls);
+      if (control && !control.matches(':disabled, [aria-disabled="true"]')) {
+        navigator.vibrate(control.id === "visit" ? 22 : 10);
+      }
+    }, {capture: true, passive: true});
+  }
+  search.addEventListener("input", () => renderBrowse("matches"));
   desktop.addEventListener("change", () => map.resize());
-  setZone(0, false);
+  renderBrowse();
   renderLocation();
+  openSharedStop();
+  window.addEventListener("pageshow", event => {
+    if (!event.persisted) return;
+    if (locationWatch !== null) navigator.geolocation.clearWatch(locationWatch);
+    locationWatch = null;
+    pendingNearby = false;
+    locationState = "off";
+    locationMessage = "";
+    clearLocationFix();
+    search.value = "";
+    selected = null;
+    setView("explore");
+    renderBrowse();
+    renderLocation();
+    if (!openSharedStop()) map.reset(false);
+    window.scrollTo(0, 0);
+  });
 })();

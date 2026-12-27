@@ -400,7 +400,11 @@ window.cribMapStyle = {
         "tunnel"
       ],
       "paint": {
-        "fill-color": "#9ebfba"
+        "fill-color": [
+          "match", ["get", "class"],
+          ["ocean", "river"], "#9ebfba",
+          "#85b8bd"
+        ]
       }
     },
     {
@@ -3879,10 +3883,10 @@ window.cribMapStyle = {
       "source": "openmaptiles",
       "source-layer": "building",
       "minzoom": 13,
-      "maxzoom": 14,
       "paint": {
-        "fill-color": "#d6bf9b",
-        "fill-outline-color": [
+        "fill-color": "#cfc2b3",
+        "fill-outline-color": "rgba(151, 131, 106, 0.42)",
+        "fill-opacity": [
           "interpolate",
           [
             "linear"
@@ -3891,9 +3895,9 @@ window.cribMapStyle = {
             "zoom"
           ],
           13,
-          "hsla(35,6%,79%,0.32)",
-          14,
-          "hsl(35,6%,79%)"
+          0.35,
+          15.5,
+          0.86
         ]
       }
     },
@@ -5184,3 +5188,137 @@ window.cribMapStyle = {
   ],
   "name": "Vasai Christmas Atlas"
 };
+
+// Vasai water features independently checked against open local or satellite data.
+const vasaiWater = {
+  type: "FeatureCollection",
+  features: [{
+    type: "Feature",
+    properties: {name: "Tamtalao Lake"},
+    geometry: {
+      type: "Polygon",
+      // Water extent estimated from Copernicus Sentinel-2 imagery, 16 January 2026 (10 m).
+      coordinates: [[
+        [72.810762, 19.348187], [72.810727, 19.348117], [72.810761, 19.348034],
+        [72.810769, 19.347930], [72.810801, 19.347847], [72.810855, 19.347783],
+        [72.810921, 19.347739], [72.811068, 19.347730], [72.811153, 19.347769],
+        [72.811235, 19.347856], [72.811284, 19.347978], [72.811274, 19.348092],
+        [72.811244, 19.348182], [72.811202, 19.348241], [72.811128, 19.348273],
+        [72.810937, 19.348270], [72.810833, 19.348263], [72.810762, 19.348187]
+      ]]
+    }
+  }]
+};
+// Keep each reference pond aligned with its lighting stop and visible in that stop's map view.
+for (const spot of window.christmasLights) {
+  if (!spot.nearbyWater) continue;
+  vasaiWater.features.push({
+    type: "Feature",
+    properties: {},
+    geometry: {type: "Polygon", coordinates: [spot.nearbyWater]}
+  });
+}
+window.cribMapStyle.sources["vasai-local-water"] = {
+  type: "geojson", data: vasaiWater, attribution: "Contains modified Copernicus Sentinel data 2026"
+};
+window.cribMapStyle.layers.push({
+  id: "vasai-local-water-label",
+  type: "symbol", source: "vasai-local-water", minzoom: 14,
+  layout: {"text-field": ["get", "name"], "text-font": ["Noto Sans Italic"], "text-size": 12},
+  paint: {"text-color": "#28565d", "text-halo-color": "#e5f4f3", "text-halo-width": 1}
+});
+const baseWaterIndex = window.cribMapStyle.layers.findIndex(layer => layer.id === "water") + 1;
+window.cribMapStyle.layers.splice(baseWaterIndex, 0, {
+  id: "vasai-local-water-fill",
+  type: "fill", source: "vasai-local-water", minzoom: 12,
+  paint: {"fill-color": "#85b8bd", "fill-outline-color": "#609398"}
+});
+
+// Draw the small island over the mapped three-way junction without changing its routing.
+const mothaCross = window.christmasLights.find(spot => spot.id === "holi-rangao").coords;
+const junctionCircle = radius => Array.from({length: 25}, (_, index) => {
+  const angle = (index % 24) * Math.PI / 12;
+  return [mothaCross[0] + Math.cos(angle) * radius / 104900,
+    mothaCross[1] + Math.sin(angle) * radius / 111195];
+});
+window.cribMapStyle.sources["motha-cross-junction"] = {
+  type: "geojson",
+  data: {
+    type: "FeatureCollection",
+    features: [
+      {type: "Feature", properties: {part: "road"}, geometry: {type: "Polygon", coordinates: [junctionCircle(4.1)]}},
+      {type: "Feature", properties: {part: "island"}, geometry: {type: "Polygon", coordinates: [junctionCircle(1.7)]}}
+    ]
+  }
+};
+const mothaRoadIndex = window.cribMapStyle.layers.findIndex(layer => layer.id === "road_secondary_tertiary") + 1;
+window.cribMapStyle.layers.splice(mothaRoadIndex, 0, {
+  id: "motha-cross-junction",
+  type: "fill",
+  source: "motha-cross-junction",
+  minzoom: 16,
+  paint: {
+    "fill-color": ["match", ["get", "part"], "island", "#9ab38b", "#fff6df"],
+    "fill-outline-color": ["match", ["get", "part"], "island", "#746e53", "#ceb894"]
+  }
+});
+
+if (window.pmtiles && window.maplibregl) {
+  const protocol = new window.pmtiles.Protocol();
+  window.maplibregl.addProtocol("pmtiles", protocol.tile);
+  const style = window.cribMapStyle;
+  const releaseTiles = "pmtiles://https://overturemaps-extras-us-west-2.s3.us-west-2.amazonaws.com/tiles/2026-12-16.0/";
+  const trailBounds = [72.739, 19.321, 72.866, 19.457];
+  style.sources["overture-buildings"] = {
+    type: "vector",
+    url: `${releaseTiles}buildings.pmtiles`,
+    bounds: trailBounds
+  };
+  style.sources["overture-water"] = {
+    type: "vector",
+    url: `${releaseTiles}base.pmtiles`,
+    bounds: trailBounds
+  };
+  const stillWater = ["literal", ["lake", "pond", "reservoir", "water", "basin"]];
+  const waterFilter = ["all",
+    ["==", ["geometry-type"], "Polygon"],
+    ["any", ["in", ["get", "subtype"], stillWater], ["in", ["get", "class"], stillWater]],
+    ["!=", ["get", "is_salt"], true]
+  ];
+  const afterWater = style.layers.findIndex(layer => layer.id === "water") + 1;
+  style.layers.splice(afterWater, 0, {
+    id: "trail-inland-water",
+    type: "fill",
+    source: "overture-water",
+    "source-layer": "water",
+    minzoom: 12,
+    filter: waterFilter,
+    paint: {"fill-color": "#85b8bd", "fill-outline-color": "#609398"}
+  });
+  const afterWaterNames = style.layers.findIndex(layer => layer.id === "water_name_point_label") + 1;
+  style.layers.splice(afterWaterNames, 0, {
+    id: "trail-inland-water-name",
+    type: "symbol",
+    source: "overture-water",
+    "source-layer": "water",
+    minzoom: 13,
+    filter: ["all", waterFilter, ["has", "@name"]],
+    layout: {"text-field": ["get", "@name"], "text-font": ["Noto Sans Italic"], "text-size": 12, "text-max-width": 8},
+    paint: {"text-color": "#28565d", "text-halo-color": "#d7e9e6", "text-halo-width": 1}
+  });
+  // Keep roads above the supplemental roof outlines and retain the base map's building layer.
+  const beforeRoads = style.layers.findIndex(layer => layer.id === "road_area_pattern");
+  style.layers.splice(beforeRoads, 0, {
+    id: "trail-building-footprints",
+    type: "fill",
+    source: "overture-buildings",
+    "source-layer": "building",
+    minzoom: 14,
+    filter: ["!=", ["get", "is_underground"], true],
+    paint: {
+      "fill-color": "#cfc2b3",
+      "fill-outline-color": "rgba(151, 131, 106, 0.42)",
+      "fill-opacity": ["interpolate", ["linear"], ["zoom"], 14, 0.45, 16, 0.86]
+    }
+  });
+}

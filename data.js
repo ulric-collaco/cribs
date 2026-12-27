@@ -1,20 +1,8 @@
-// Listings from https://unexploredvasai.in/elementor-page-1035/
+// Vasai crib listings and location evidence.
 window.cribs = [
-  {
-    "id": 1,
-    "name": "Vasai Koliwada",
-    "zone": 1,
-    "coords": [
-      72.8058774,
-      19.3406456
-    ],
-    "maps": "https://www.google.com/maps/search/?api=1&query=19.3406456%2C72.8058774",
-    "original": "https://www.google.com/maps/place/Koliwada,+Vasai+West,+Vasai-Virar,+Maharashtra+401201/@19.3388602,72.7966014,15z/data=!3m1!4b1!4m6!3m5!1s0x3be7ae76595c8203:0x74a7fa49d1c8ecc!8m2!3d19.3406456!4d72.8058774!16s%2Fg%2F1jkyl3mz4"
-  },
   {
     "id": 2,
     "name": "Nambhat Wadi",
-    "zone": 1,
     "coords": [
       72.8050184,
       19.3461579
@@ -25,7 +13,6 @@ window.cribs = [
   {
     "id": 3,
     "name": "Ranshet - Bhatingi",
-    "zone": 1,
     "coords": [
       72.7925836,
       19.3550005
@@ -34,102 +21,27 @@ window.cribs = [
     "original": "https://www.google.com/maps/place/Bhatingi+Wadi+Cross/@19.3550055,72.7900087,17z/data=!3m1!4b1!4m6!3m5!1s0x3be7ad0013adb5b3:0x4e1dc6f45b30286f!8m2!3d19.3550005!4d72.7925836!16s%2Fg%2F11xdm3c2px"
   },
   {
-    "id": 4,
-    "name": "Kondarwadi",
-    "zone": 1,
-    "coords": [
-      72.7896912,
-      19.3692914
-    ],
-    "maps": "https://www.google.com/maps/search/?api=1&query=19.3692914%2C72.7896912",
-    "original": "https://www.google.com/maps/place/New+Kondar+Wadi,+Mudi,+Nardoli+Gaon,+Vasai+West,+Vaslai,+Maharashtra+401201/@19.3694136,72.7870953,17z/data=!3m1!4b1!4m6!3m5!1s0x3be7ac3b78ba24b5:0x1094a6fc3ff10d8c!8m2!3d19.3692914!4d72.7896912!16s%2Fg%2F12j84t1d4"
-  },
-  {
-    "id": 5,
-    "name": "Kalbhat wadi",
-    "zone": 1,
-    "coords": null,
-    "maps": "https://www.google.com/maps/search/?api=1&query=Kalbhat%20wadi%2C%20Vasai-Virar%2C%20Maharashtra",
-    "original": null,
-    "issue": "The guide lists this crib without a pin."
-  },
-  {
-    "id": 6,
-    "name": "St. Michael’s Church Star Crib",
-    "zone": 2,
-    "coords": [
-      72.8277445,
-      19.3726389
-    ],
-    "maps": "https://www.google.com/maps/search/?api=1&query=19.3726389%2C72.8277445",
-    "original": "https://www.google.com/maps/dir/19.37712,72.8147427/19.3782,72.8264/@19.3739665,72.8105794,15z/data=!3m1!4b1!4m5!4m4!1m1!4e1!1m0!3e9",
-    "reference": "https://mmrhcs.org.in/index.php?option=com_convmap&task=alldataplot",
-    "placeNote": "Pin marks the church grounds."
-  },
-  {
     "id": 7,
     "name": "Kokramwadi",
-    "zone": 2,
+    "photo": {"src":"assets/crib-photos/kokramwadi.webp","source":"https://vasaicribs.arkhai.in/uploads/cribs/crib-1797784491225-406c1a72.jpg"},
     "coords": [
-      72.8052809,
-      19.3544889
+      72.8054823,
+      19.3545531
     ],
-    "maps": "https://www.google.com/maps/search/?api=1&query=19.3544889%2C72.8052809",
+    "maps": "https://maps.app.goo.gl/JzW1SPPYKyVFeE6J8",
     "original": "https://www.google.com/maps/place/Kokram+Wadi+Digha+Rd,+Sandor,+Vasai+West,+Vasai-Virar,+Maharashtra+401207/@19.3544939,72.802706,17z/data=!3m1!4b1!4m6!3m5!1s0x3be7ac2aa496f461:0x31f8f2caa58d8218!8m2!3d19.3544889!4d72.8052809!16s%2Fg%2F11btx68plq"
-  },
-  {
-    "id": 8,
-    "name": "Digha Kokram Wadi",
-    "zone": 2,
-    "coords": [
-      72.8048568,
-      19.3538915
-    ],
-    "maps": "https://www.google.com/maps/search/?api=1&query=19.3538915%2C72.8048568",
-    "original": "https://www.google.com/maps/place/9R33%2BGX8+Kokram+Wadi,+Kokram+Wadi+Digha+Rd,+Papdi,+Orbhat,+Vasai+West,+Vasai-Virar,+Maharashtra+401207/@19.3538965,72.8022819,17z/data=!3m1!4b1!4m6!3m5!1s0x3be7ae7ffd063fc7:0x78e9fe5c5c13a73e!8m2!3d19.3538915!4d72.8048568!16s%2Fg%2F11wb1p34_q"
   },
   {
     "id": 9,
     "name": "Dhamami Wadi",
-    "zone": 2,
-    "coords": [
-      72.8128898,
-      19.3491483
-    ],
-    "maps": "https://maps.app.goo.gl/PWVjEfMMn7Y6axLi9",
-    "original": "https://www.google.com/maps/place/9R33%2BGX8+Kokram+Wadi,+Kokram+Wadi+Digha+Rd,+Papdi,+Orbhat,+Vasai+West,+Vasai-Virar,+Maharashtra+401207/@19.3538965,72.8022819,17z/data=!3m1!4b1!4m6!3m5!1s0x3be7ae7ffd063fc7:0x78e9fe5c5c13a73e!8m2!3d19.3538915!4d72.8048568!16s%2Fg%2F11wb1p34_q",
-    "archived": {
-      "year": 2023,
-      "source": "https://web.archive.org/web/20250417135017/https://cribvisit.in/"
-    },
-    "issue": "This pin is from the 2023 community crib map. The crib location for 2026 still needs confirmation."
-  },
-  {
-    "id": 10,
-    "name": "Asher House",
-    "zone": 2,
-    "coords": [
-      72.8047868,
-      19.3543842
-    ],
-    "maps": "https://www.google.com/maps/search/?api=1&query=19.3543842%2C72.8047868",
-    "original": "https://www.google.com/maps/dir/19.3771087,72.8146971/19.3543842,72.8047868/@19.3660748,72.7989141,15z/data=!3m1!4b1!4m5!4m4!1m1!4e1!1m0!3e9"
-  },
-  {
-    "id": 11,
-    "name": "Vasai Crib Route Stop 5",
-    "zone": 2,
-    "coords": [
-      72.8084008,
-      19.3547259
-    ],
-    "maps": "https://www.google.com/maps/search/?api=1&query=19.3547259%2C72.8084008",
-    "original": "https://www.google.com/maps/dir/19.3771087,72.8146971/19.3547259,72.8084008/@19.3660748,72.8001029,15z/data=!3m1!4b1!4m5!4m4!1m1!4e1!1m0!3e9"
+    "photo": {"src":"assets/crib-photos/dhamami-wadi.webp","source":"https://vasaicribs.arkhai.in/uploads/cribs/crib-1798297958533-4d3614b4.webp"},
+    "coords": [72.812791, 19.34986],
+    "maps": "https://www.google.com/maps/search/?api=1&query=19.34986%2C72.812791"
   },
   {
     "id": 12,
     "name": "Savarshet Wadi",
-    "zone": 2,
+    "photo": {"src":"assets/crib-photos/savarshet-wadi.webp","source":"https://vasaicribs.arkhai.in/uploads/cribs/crib-1798275626973-525cdee8.jpg"},
     "coords": [
       72.7935692,
       19.3533155
@@ -138,31 +50,10 @@ window.cribs = [
     "original": "https://www.google.com/maps/place/Sandor,+Savershet+Wadi,+Vasai+West,+Vasai-Virar,+Maharashtra+401201/@19.35319,72.7923225,18z/data=!3m1!4b1!4m6!3m5!1s0x3be7ac2d451a4ecb:0xc488789566d64816!8m2!3d19.3533155!4d72.7935692!16s%2Fg%2F1hjh71syj"
   },
   {
-    "id": 13,
-    "name": "Gaitalao",
-    "zone": 2,
-    "coords": [
-      72.789714,
-      19.3549596
-    ],
-    "maps": "https://www.google.com/maps/search/?api=1&query=19.3549596%2C72.789714",
-    "original": "https://www.google.com/maps/place/Gaitalav+village+cross/@19.3549596,72.789714,17z/data=!3m1!4b1!4m6!3m5!1s0x3be7ad0f0b49e515:0xa646bd7d3e2c5e4c!8m2!3d19.3549596!4d72.789714!16s%2Fg%2F11h7d7nmfs"
-  },
-  {
-    "id": 14,
-    "name": "Deulwadi",
-    "zone": 2,
-    "coords": [
-      72.804265625,
-      19.3377625
-    ],
-    "maps": "https://www.google.com/maps/search/?api=1&query=19.3377625%2C72.804265625",
-    "original": "https://www.google.com/maps/place/8RQ3%2B4P2+St.+Peters+Church,+Koliwada,+West,+Koliwada,+Vasai+West,+Naigaon,+Vasai-Virar,+Maharashtra+401201/data=!4m2!3m1!1s0x3be7ae7604cd879f:0x78a699b50348c433!18m1!1e1"
-  },
-  {
     "id": 15,
     "name": "R.V. Rose gardens",
-    "zone": 2,
+    "aliases": ["Pimpalbhat Sangadbhat", "Pimpalbhat - Sangadbhat"],
+    "photo": {"src":"assets/crib-photos/rv-rose-gardens.webp","source":"https://vasaicribs.arkhai.in/uploads/cribs/crib-1798301511730-f5bd3152.webp"},
     "coords": [
       72.8089241,
       19.3519305
@@ -171,22 +62,9 @@ window.cribs = [
     "original": "https://www.google.com/maps/dir/19.3771087,72.8146971/19.3519305,72.8089241/@19.3644114,72.8004623,15z/data=!3m1!4b1!4m5!4m4!1m1!4e1!1m0!3e9"
   },
   {
-    "id": 16,
-    "name": "Our Lady of Grace Cathedral Crib",
-    "zone": 2,
-    "coords": [
-      72.811922,
-      19.3509596
-    ],
-    "maps": "https://www.google.com/maps/search/?api=1&query=19.3509596%2C72.811922",
-    "original": "https://www.google.com/maps/dir/19.37712,72.8147427/19.3665,72.8118/@19.3714552,72.8104456,16z/data=!3m1!4b1!4m5!4m4!1m1!4e1!1m0!3e9",
-    "reference": "https://mmrhcs.org.in/index.php?option=com_convmap&task=alldataplot",
-    "placeNote": "Pin marks the church grounds."
-  },
-  {
     "id": 17,
     "name": "Gaiwadi Village",
-    "zone": 2,
+    "photo": {"src":"assets/crib-photos/gaiwadi-village.webp","source":"https://vasaicribs.arkhai.in/uploads/cribs/crib-1798294534049-cef192b5.webp"},
     "coords": [
       72.7964307,
       19.3527874
@@ -195,20 +73,16 @@ window.cribs = [
     "original": "https://www.google.com/maps/dir/19.3771087,72.8146971/19.3527874,72.7964307/@19.3655288,72.7865629,14z/data=!3m1!4b1!4m5!4m4!1m1!4e1!1m0!3e9"
   },
   {
-    "id": 18,
-    "name": "Zion, Mular Wadi",
-    "zone": 3,
-    "coords": [
-      72.7928285,
-      19.3562086
-    ],
-    "maps": "https://www.google.com/maps/search/?api=1&query=19.3562086%2C72.7928285",
-    "original": "https://www.google.com/maps/dir/19.3771087,72.8146971/19.3562086,72.7928285/@19.3656181,72.7847521,14z/data=!3m1!4b1!4m5!4m4!1m1!4e1!1m0!3e9"
+    "id": 16,
+    "name": "Our Lady of Grace Cathedral Crib",
+    "aliases": ["Papdy Cathedral Crib", "Papdi"],
+    "coords": [72.811939, 19.350974],
+    "maps": "https://www.google.com/maps/search/?api=1&query=19.350974%2C72.811939",
+    "placeNote": "The pin marks the cathedral grounds in Papdy."
   },
   {
     "id": 19,
     "name": "Ghogale Wadi",
-    "zone": 3,
     "coords": [
       72.7965239,
       19.3485704
@@ -219,7 +93,6 @@ window.cribs = [
   {
     "id": 20,
     "name": "Holy Spirit Church Crib",
-    "zone": 3,
     "coords": [
       72.783212,
       19.4394094
@@ -232,7 +105,7 @@ window.cribs = [
   {
     "id": 21,
     "name": "Madi village",
-    "zone": 3,
+    "photo": {"src":"assets/crib-photos/madi-village.webp","source":"https://vasaicribs.arkhai.in/uploads/cribs/crib-1798306248233-498a736a.webp"},
     "coords": [
       72.7874732,
       19.3615685
@@ -243,34 +116,14 @@ window.cribs = [
   {
     "id": 22,
     "name": "Malewadi",
-    "zone": 3,
-    "coords": [
-      72.7922472,
-      19.3530215
-    ],
-    "maps": "https://maps.app.goo.gl/kABGiHK3MpLRxBxH7",
-    "original": null,
-    "archived": {
-      "year": 2023,
-      "source": "https://web.archive.org/web/20250417135017/https://cribvisit.in/"
-    },
-    "issue": "This pin is from the 2023 community crib map. The crib location for 2026 still needs confirmation."
-  },
-  {
-    "id": 23,
-    "name": "Dolbhat",
-    "zone": 3,
-    "coords": [
-      72.7987399,
-      19.3710666
-    ],
-    "maps": "https://www.google.com/maps/search/?api=1&query=19.3710666%2C72.7987399",
-    "original": "https://www.google.com/maps/place/Dolbhat+Wadi,+Atodiwadi,+Vasai+West,+Vasai-Virar,+Maharashtra+401201/@19.3711494,72.7958393,17z/data=!3m1!4b1!4m6!3m5!1s0x3be7ac2157d30cc5:0xdea822835ee333b6!8m2!3d19.3710666!4d72.7987399!16s%2Fg%2F11bbrlzb91"
+    "photo": {"src":"assets/crib-photos/malewadi.webp","source":"https://vasaicribs.arkhai.in/uploads/cribs/crib-1798294056197-80d44ece.webp"},
+    "coords": [72.7922472, 19.3530215],
+    "maps": "https://www.google.com/maps/search/?api=1&query=19.3530215%2C72.7922472"
   },
   {
     "id": 24,
     "name": "Vakhare Wadi",
-    "zone": 3,
+    "photo": {"src":"assets/crib-photos/vakhare-wadi.webp","source":"https://vasaicribs.arkhai.in/uploads/cribs/crib-1798307119547-6b41a29b.webp"},
     "coords": [
       72.8068418,
       19.3569137
@@ -281,7 +134,8 @@ window.cribs = [
   {
     "id": 25,
     "name": "Naglai Wadi",
-    "zone": 3,
+    "photo": {"src":"assets/crib-photos/naglai-wadi.webp","source":"https://vasaicribs.arkhai.in/uploads/cribs/crib-1798244237147-eec7a8bb.webp","alt":"Naglai Wadi’s illuminated miniature crib"},
+    "gallery": [{"src":"assets/crib-photos/naglai-wadi-lights.webp","source":"https://vasaicribs.arkhai.in/uploads/cribs/crib-1798291013255-49d91e4a.webp","alt":"Christmas lights along the water at Naglai Wadi"}],
     "coords": [
       72.7965239,
       19.3686956
@@ -290,22 +144,8 @@ window.cribs = [
     "original": "https://www.google.com/maps/place/Naglai+Wadi,+Sealchiwadi,+Vasai+West,+Vasai-Virar,+Maharashtra+401201/@19.3685911,72.7941575,17z/data=!3m1!4b1!4m6!3m5!1s0x3be7ac24479e5b27:0x519b3c9fae815ca3!8m2!3d19.3686956!4d72.7965239!16s%2Fg%2F12lsy9vkw"
   },
   {
-    "id": 26,
-    "name": "Our Lady of Remedies Crib",
-    "zone": 3,
-    "coords": [
-      72.8004883,
-      19.3489644
-    ],
-    "maps": "https://www.google.com/maps/search/?api=1&query=19.3489644%2C72.8004883",
-    "original": "https://www.google.com/maps/dir/19.37712,72.8147427/19.3578,72.8012/@19.3656181,72.7865273,14z/data=!3m1!4b1!4m5!4m4!1m1!4e1!1m0!3e9",
-    "reference": "https://mmrhcs.org.in/index.php?option=com_convmap&task=alldataplot",
-    "placeNote": "Pin marks the church grounds."
-  },
-  {
     "id": 27,
     "name": "Sitale Wadi",
-    "zone": 3,
     "coords": [
       72.8003549,
       19.3593758
@@ -316,7 +156,7 @@ window.cribs = [
   {
     "id": 28,
     "name": "Bhatghar Wadi",
-    "zone": 3,
+    "photo": {"src":"assets/crib-photos/bhatghar-wadi.webp","source":"https://vasaicribs.arkhai.in/uploads/cribs/crib-1798299852640-709984b4.webp"},
     "coords": [
       72.7945157,
       19.3553613
@@ -326,89 +166,52 @@ window.cribs = [
   },
   {
     "id": 29,
-    "name": "Punadi Balodi Zalodi",
-    "zone": 3,
-    "coords": [
-      72.7910144,
-      19.3577635
+    "name": "Punadi–Balodi–Zalodi",
+    "aliases": [
+      "Punadi Balodi Zalodi",
+      "Balodi Wadi"
     ],
-    "maps": "https://www.google.com/maps/search/?api=1&query=19.3577635%2C72.7910144",
-    "original": "https://www.google.com/maps/place/Balodi+wadi/@19.3577685,72.7884395,17z/data=!3m1!4b1!4m6!3m5!1s0x3be7ada4111c808d:0x48e307160c8c8aaf!8m2!3d19.3577635!4d72.7910144!16s%2Fg%2F11smn_7ylf"
+    "coords": [
+      72.7915344,
+      19.3577
+    ],
+    "maps": "https://www.google.com/maps/search/?api=1&query=19.3577%2C72.7915344",
+    "placeNote": "The pin marks the end of the lane off Augustine Colaco Road."
   },
   {
     "id": 30,
-    "name": "Holbhat Wadi",
-    "zone": 3,
-    "coords": [
-      72.7989534,
-      19.3518678
-    ],
-    "maps": "https://www.google.com/maps/search/?api=1&query=19.3518678%2C72.7989534",
-    "original": "https://www.google.com/maps/place/Holbhat+Wadi,+Stock+Exchange+Building,+Catholic+cooperative+Bank,+BCCB+Bassein+holi+bazar,+Holi+Bazaar,+Sandor,+Gharat+Wadi,+Vasai+West,+Vasai-Virar,+Maharashtra+401201/@19.3518728,72.7963785,17z/data=!3m1!4b1!4m6!3m5!1s0x3be7add49853132d:0x919467dd60efa8e4!8m2!3d19.3518678!4d72.7989534!16s%2Fg%2F11_0r1k48y"
-  },
-  {
-    "id": 31,
-    "name": "Pimpalbhat Sangadbhat",
-    "zone": 3,
-    "coords": [
-      72.8089241,
-      19.3519305
-    ],
-    "maps": "https://maps.app.goo.gl/2HdUYD8ZG7RQwfZWA",
-    "original": "https://www.google.com/maps/place/Pimpalbhat+ST+stop/@18.6541469,72.8819534,17z/data=!3m1!4b1!4m6!3m5!1s0x3be87bdd655dd823:0xd797a8f344e27609!8m2!3d18.6541418!4d72.8845283!16s%2Fg%2F11spvwyw06",
-    "archived": {
-      "year": 2023,
-      "source": "https://web.archive.org/web/20250417135017/https://cribvisit.in/"
-    },
-    "issue": "This pin is from the 2023 community crib map. The crib location for 2026 still needs confirmation."
+    "name": "Holbhatwadi Village Crib",
+    "photo": {"src":"assets/crib-photos/holbhatwadi.webp","source":"https://vasaicribs.arkhai.in/uploads/cribs/crib-1798303883490-181d2a15.webp"},
+    "aliases": ["Holbhat Wadi", "Remedy"],
+    "coords": [72.798694, 19.351193],
+    "maps": "https://www.google.com/maps/search/?api=1&query=19.351193%2C72.798694"
   },
   {
     "id": 32,
-    "name": "Chittarbhat",
-    "zone": 3,
+    "name": "Chittarbhat–Tarbhat–Porbodi",
+    "aliases": ["Chittarbhat Tarbhat Porbodi", "Perbodi", "Papdy", "Papdi"],
+    "photo": {"src":"assets/crib-photos/chittarbhat-tarbhat-porbodi.webp","source":"https://vasaicribs.arkhai.in/uploads/cribs/crib-1798300732940-d9be23f9.webp"},
     "coords": [
       72.8077483,
       19.3492944
     ],
-    "maps": "https://maps.app.goo.gl/u7ZEz3B33YQCR8hGA",
-    "original": null,
-    "archived": {
-      "year": 2023,
-      "source": "https://web.archive.org/web/20250417135017/https://cribvisit.in/"
-    },
-    "issue": "This pin is from the 2023 community crib map. The crib location for 2026 still needs confirmation."
+    "maps": "https://www.google.com/maps/search/?api=1&query=19.3492944%2C72.8077483",
+    "original": "https://maps.app.goo.gl/u7ZEz3B33YQCR8hGA"
   },
   {
     "id": 33,
     "name": "Sagarshet Wadi",
-    "zone": 3,
+    "photo": {"src":"assets/crib-photos/sagarshet-wadi.webp","source":"https://vasaicribs.arkhai.in/uploads/cribs/crib-1798299706569-46f2e604.webp"},
     "coords": [
-      72.808161,
-      19.3464885
+      72.8086,
+      19.347882
     ],
-    "maps": "https://www.google.com/maps/search/?api=1&query=19.3464885%2C72.808161",
+    "maps": "https://www.google.com/maps/search/?api=1&query=19.347882%2C72.8086",
     "original": "https://www.google.com/maps/place/Bharat+Petroleum+Corporation+Limited/@19.3464935,72.8055861,17z/data=!3m1!4b1!4m6!3m5!1s0x3be7ae79105ab481:0x772a865f002ea428!8m2!3d19.3464885!4d72.808161!16s%2Fg%2F1pyqj4m36"
-  },
-  {
-    "id": 34,
-    "name": "Olumwadi",
-    "zone": 3,
-    "coords": [
-      72.8084008,
-      19.3547259
-    ],
-    "maps": "https://maps.app.goo.gl/Np3mVWNhsnrwnrp5A",
-    "original": "https://www.google.com/maps/search/Olumwadi/@19.3465379,72.7875614,14z/data=!3m1!4b1",
-    "archived": {
-      "year": 2023,
-      "source": "https://web.archive.org/web/20250417135017/https://cribvisit.in/"
-    },
-    "issue": "This pin is from the 2023 community crib map. The crib location for 2026 still needs confirmation."
   },
   {
     "id": 35,
     "name": "Tivali Wadi",
-    "zone": 3,
     "coords": [
       72.8114095,
       19.3479136
@@ -418,22 +221,9 @@ window.cribs = [
     "placeNote": "The guide uses Tamtalao Garden as the meeting point."
   },
   {
-    "id": 36,
-    "name": "Our Lady of Mercy Crib",
-    "zone": 3,
-    "coords": [
-      72.791555,
-      19.353721
-    ],
-    "maps": "https://www.google.com/maps/search/?api=1&query=19.353721%2C72.791555",
-    "original": "https://www.google.com/maps/dir/19.37712,72.8147427/19.3516,72.8185/@19.3645685,72.7941276,14z/data=!3m1!4b1!4m5!4m4!1m1!4e1!1m0!3e9",
-    "reference": "https://mmrhcs.org.in/index.php?option=com_convmap&task=alldataplot",
-    "placeNote": "Pin marks the church grounds."
-  },
-  {
     "id": 37,
     "name": "Newcastle Kiravali",
-    "zone": 3,
+    "photo": {"src":"assets/crib-photos/newcastle-kiravali.webp","source":"https://vasaicribs.arkhai.in/uploads/cribs/crib-1798295239560-0dcf98a6.jpg"},
     "coords": [
       72.82356,
       19.353064
@@ -442,20 +232,9 @@ window.cribs = [
     "original": "https://www.google.com/maps/place/Newcastle+Crib,+Kiravali/@19.3712231,72.7943882,14z/data=!4m6!3m5!1s0x3be7af003e7db159:0xa8f17492e183cd03!8m2!3d19.353064!4d72.82356!16s%2Fg%2F11lcnd92m3"
   },
   {
-    "id": 38,
-    "name": "Infant Jesus Church",
-    "zone": 4,
-    "coords": [
-      72.841476,
-      19.4037151
-    ],
-    "maps": "https://www.google.com/maps/search/?api=1&query=19.4037151%2C72.841476",
-    "original": "https://www.google.com/maps/dir/?api=1&destination=19.4037151,72.841476&travelmode=two-wheeler"
-  },
-  {
     "id": 39,
     "name": "Souzali Talav",
-    "zone": 4,
+    "photo": {"src":"assets/crib-photos/souzali-talav.webp","source":"https://vasaicribs.arkhai.in/uploads/cribs/crib-1798306120386-770812b5.webp"},
     "coords": [
       72.7838329,
       19.4176851
@@ -466,12 +245,170 @@ window.cribs = [
   {
     "id": 40,
     "name": "Dontalao Christmas Decoration",
-    "zone": 4,
     "coords": [
       72.7776873,
       19.4347942
     ],
     "maps": "https://www.google.com/maps/search/?api=1&query=19.4347942%2C72.7776873",
     "original": "https://www.google.com/maps/dir/19.3771087,72.8146971/19.4347942,72.7776873/@19.4003676,72.7549924,13z/data=!3m1!4b1!4m5!4m4!1m1!4e1!1m0!3e9"
+  },
+  {
+    "id": 41,
+    "name": "Loni Basrodi Wadi",
+    "coords": [72.7933985, 19.3664834],
+    "maps": "https://maps.app.goo.gl/rNS4NwhgWdVGR7A49?g_st=ac",
+    "original": "https://maps.app.goo.gl/rNS4NwhgWdVGR7A49?g_st=ac"
+  },
+  {
+    "id": 43,
+    "name": "Ghogale Wadi Crib",
+    "photo": {"src":"assets/crib-photos/ghogale-wadi-crib.webp","source":"https://vasaicribs.arkhai.in/uploads/cribs/crib-1798236013335-c32a28db.webp"},
+    "aliases": ["Sandor", "St. Dominic Road"],
+    "coords": [72.796073, 19.349336],
+    "maps": "https://www.google.com/maps/search/?api=1&query=19.349336%2C72.796073"
+  },
+  {
+    "id": 45,
+    "name": "Crib by Melroy Gonsalves",
+    "photo": {"src":"assets/crib-photos/melroy-gonsalves.webp","source":"https://vasaicribs.arkhai.in/uploads/cribs/crib-1798271744755-c179b61d.jpg"},
+    "aliases": ["Melroy Gonsalves Crib", "Papdy", "Papdi"],
+    "coords": [72.811231, 19.351965],
+    "maps": "https://www.google.com/maps/search/?api=1&query=19.351965%2C72.811231",
+    "placeNote": "Beside Papdy Church."
+  },
+  {
+    "id": 46,
+    "name": "Hope House",
+    "photo": {"src":"assets/crib-photos/hope-house.webp","source":"https://vasaicribs.arkhai.in/uploads/cribs/crib-1798258419934-ddee1234.webp"},
+    "aliases": ["Merces", "Victor Dabre Ground"],
+    "coords": [72.789813, 19.355449],
+    "maps": "https://www.google.com/maps/search/?api=1&query=19.355449%2C72.789813",
+    "placeNote": "Christmas lights near Victor Dabre Ground, Merces."
+  },
+  {
+    "id": 47,
+    "name": "Rumao World School",
+    "aliases": ["Bhuigaon", "Giriz Road"],
+    "coords": [72.783852, 19.386118],
+    "maps": "https://www.google.com/maps/search/?api=1&query=19.386118%2C72.783852",
+    "placeNote": "Giriz Road, Bhuigaon, near Salt Pan Restaurant."
+  },
+  {
+    "id": 48,
+    "name": "Sutarbhat Village Crib",
+    "photo": {"src":"assets/crib-photos/sutarbhat-village-crib.webp","source":"https://vasaicribs.arkhai.in/uploads/cribs/crib-1798290522433-b7bfdf7d.webp"},
+    "aliases": ["Sandor", "Kharbhat"],
+    "coords": [72.79983, 19.366731],
+    "maps": "https://www.google.com/maps/search/?api=1&query=19.366731%2C72.79983",
+    "placeNote": "Opposite Kharbhat, Sandor."
+  },
+  {
+    "id": 49,
+    "name": "Ixora House",
+    "photo": {"src":"assets/crib-photos/ixora-house.webp","source":"https://vasaicribs.arkhai.in/uploads/cribs/crib-1798291811003-4f595999.webp"},
+    "aliases": ["Acton Cross", "Sandor"],
+    "coords": [72.80044, 19.361643],
+    "maps": "https://www.google.com/maps/search/?api=1&query=19.361643%2C72.80044",
+    "placeNote": "Acton Cross, Sandor."
+  }
+];
+
+// Public-road viewing areas traced from the annotated map screenshots.
+window.christmasLights = [
+  {
+    "id": "holi-rangao",
+    "name": "Motha Cross",
+    "coords": [72.7906063, 19.3555049],
+    "nearbyWater": [
+      [72.790965, 19.355837],
+      [72.791033, 19.355831],
+      [72.79112, 19.355798],
+      [72.791155, 19.35569],
+      [72.791527, 19.355868],
+      [72.791479, 19.356132],
+      [72.791285, 19.356135],
+      [72.791285, 19.356201],
+      [72.791185, 19.356185],
+      [72.791117, 19.356151],
+      [72.791046, 19.356085],
+      [72.790968, 19.356028],
+      [72.790965, 19.355837]
+    ],
+    "outline": [
+      [72.7905227, 19.3555329],
+      [72.7905581, 19.3555822],
+      [72.7906289, 19.355587],
+      [72.7907115, 19.3554852],
+      [72.7907452, 19.355428],
+      [72.7907115, 19.3554041],
+      [72.7906323, 19.3554327],
+      [72.7905497, 19.3554645],
+      [72.7905227, 19.3554979],
+      [72.7905227, 19.3555329]
+    ]
+  },
+  {
+    "id": "chauriwadi-atodiwadi",
+    "name": "Bangli Gunnaka Road",
+    "coords": [72.79941,19.3686],
+    "outline": [
+      [72.7970455, 19.3677639],
+      [72.7972826, 19.3679744],
+      [72.7977498, 19.3682178],
+      [72.7981264, 19.3681191],
+      [72.7988516, 19.3684744],
+      [72.7993049, 19.3687244],
+      [72.7996954, 19.3686389],
+      [72.8000092, 19.368231],
+      [72.8008251, 19.3673165],
+      [72.8006159, 19.3671257],
+      [72.8001557, 19.3672441],
+      [72.8001068, 19.367481],
+      [72.7997373, 19.3678033],
+      [72.7995071, 19.3681783],
+      [72.7992561, 19.3684481],
+      [72.7989632, 19.3683231],
+      [72.7984611, 19.367856],
+      [72.7981403, 19.3677244],
+      [72.7977568, 19.3677836],
+      [72.7973244, 19.3676257],
+      [72.7971362, 19.3675994],
+      [72.7970455, 19.3677639]
+    ]
+  },
+  {
+    "id": "digha-cross",
+    "name": "Digha Cross",
+    "coords": [72.8024441, 19.3544814],
+    "outline": [
+      [72.8016914, 19.3551065],
+      [72.8017717, 19.3549408],
+      [72.801877, 19.3547562],
+      [72.8019673, 19.3545858],
+      [72.8020777, 19.3544296],
+      [72.8022081, 19.354316],
+      [72.8023285, 19.3542403],
+      [72.802454, 19.3542166],
+      [72.8025844, 19.3543349],
+      [72.8027399, 19.3543965],
+      [72.8029707, 19.3544533],
+      [72.8032265, 19.3545243],
+      [72.8034021, 19.3546331],
+      [72.8036128, 19.3547704],
+      [72.8037483, 19.3549455],
+      [72.8037533, 19.3550733],
+      [72.8036881, 19.3551207],
+      [72.8034021, 19.3550402],
+      [72.8031914, 19.3549645],
+      [72.8029255, 19.3548319],
+      [72.8027349, 19.3548272],
+      [72.8024991, 19.3548793],
+      [72.8022633, 19.3549787],
+      [72.8020777, 19.3551349],
+      [72.8019071, 19.3552816],
+      [72.8017466, 19.3553431],
+      [72.8016864, 19.3552627],
+      [72.8016914, 19.3551065]
+    ]
   }
 ];
