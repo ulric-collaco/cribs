@@ -33,6 +33,11 @@
   };
   const cribs = window.cribs;
   const lightSpots = window.christmasLights;
+  const lightStampId = spot => `lights-${spot.id}`;
+  const passportStops = new Map([
+    ...cribs.map(crib => [crib.id, {name: crib.name, open: () => selectCrib(crib.id, "passport")}]),
+    ...lightSpots.map(spot => [lightStampId(spot), {name: spot.name, open: () => selectLightSpot(spot, "passport")}])
+  ]);
   const explorer = $("#explorer");
   const directory = $("#directory");
   const sheetToggle = $("#map-sheet-toggle");
@@ -48,7 +53,7 @@
     if (Array.isArray(saved)) {
       // Pimpalbhat Sangadbhat and R.V. Rose Gardens share one stop.
       const currentIds = saved.map(id => id === 31 ? 15 : id);
-      visited = new Set(currentIds.filter(id => cribs.some(crib => crib.id === id)));
+      visited = new Set(currentIds.filter(id => passportStops.has(id)));
     }
   } catch { storageAvailable = false; }
   let view = "explore";
@@ -167,19 +172,19 @@
   }
 
   function renderPassport() {
-    $("#passport-progress").textContent = `${visited.size} of ${cribs.length} stamps collected`;
-    $("#passport-bar").max = cribs.length;
+    $("#passport-progress").textContent = `${visited.size} of ${passportStops.size} stamps collected`;
+    $("#passport-bar").max = passportStops.size;
     $("#passport-bar").value = visited.size;
     $("#passport-note").textContent = storageAvailable
-      ? "Mark a crib as visited to collect its stamp. Stamps are saved in this browser."
-      : "Mark a crib as visited to collect its stamp. This browser can only keep your stamps until the page closes.";
+      ? "React or mark a stop as visited to collect its stamp. Stamps are saved in this browser."
+      : "React or mark a stop as visited to collect its stamp. This browser can only keep your stamps until the page closes.";
     $("#stamps").replaceChildren(...[...visited].reverse().map(id => {
-      const crib = cribs.find(entry => entry.id === id);
+      const stop = passportStops.get(id);
       const item = element("li");
       const button = element("button");
       button.type = "button";
-      iconLabel(button, "check", crib.name);
-      button.addEventListener("click", () => selectCrib(crib.id, "passport"));
+      iconLabel(button, "check", stop.name);
+      button.addEventListener("click", stop.open);
       item.append(button);
       return item;
     }));
@@ -216,24 +221,40 @@
     renderBrowse(focus);
   }
 
-  function renderVisit() {
-    const stamped = visited.has(selected.id);
-    $("#visit").checked = stamped;
-    iconLabel($("#visit-label"), stamped ? "check" : "passport", stamped ? "Visited · remove stamp" : "Mark as visited");
+  function renderVisit(id, control) {
+    const stamped = visited.has(id);
+    $(`#${control}`).checked = stamped;
+    iconLabel($(`#${control}-label`), stamped ? "check" : "passport", stamped ? "Visited · remove stamp" : "Mark as visited");
   }
 
-  function selectLightSpot(spot) {
-    if (view === "explore" || view === "list") previous = view;
+  function setVisit(id, stamped) {
+    if (stamped === visited.has(id)) return;
+    if (stamped) visited.add(id);
+    else visited.delete(id);
+    try { localStorage.setItem(storageKey, JSON.stringify([...visited])); storageAvailable = true; }
+    catch { storageAvailable = false; }
+    if (selected?.id === id) renderVisit(id, "visit");
+    if (selectedLight && lightStampId(selectedLight) === id) renderVisit(id, "light-visit");
+    renderPassport();
+    renderBrowse();
+    const {name} = passportStops.get(id);
+    announcement(stamped ? `Stamp collected for ${name}.` : `Stamp removed for ${name}.`);
+  }
+
+  function selectLightSpot(spot, from = view) {
+    if (["explore", "list", "passport"].includes(from)) previous = from;
     selected = null;
     selectedLight = spot;
-    iconLabel($("#lights-back"), "left", previous === "list" ? "Crib list" : "Explore");
+    const stampId = lightStampId(spot);
+    iconLabel($("#lights-back"), "left", previous === "passport" ? "Passport" : previous === "list" ? "Crib list" : "Explore");
     $("#light-name").textContent = spot.name;
     const location = $("#light-location");
     const [lng, lat] = spot.coords;
     location.href = `https://www.google.com/maps/search/?api=1&query=${lat}%2C${lng}`;
     iconLabel(location, "external", "Open location");
+    renderVisit(stampId, "light-visit");
     setView("lights", true);
-    window.trailReactions.show($("#lights-reactions"), `lights-${spot.id}`);
+    window.trailReactions.show($("#lights-reactions"), stampId, () => setVisit(stampId, true));
     renderBrowse();
     map.fit([...spot.outline, ...(spot.nearbyWater ?? [])], 18.6);
   }
@@ -265,12 +286,12 @@
       button.addEventListener("click", () => selectCrib(crib.id, previous));
       return button;
     }));
-    renderVisit();
+    renderVisit(id, "visit");
     renderLocation();
     // The selected crib may come from the passport while an earlier search filter is active.
     if (!matchesSearch(selected, search.value.trim().toLowerCase())) search.value = "";
     setView("detail", true);
-    window.trailReactions.show($("#crib-reactions"), `crib-${selected.id}`);
+    window.trailReactions.show($("#crib-reactions"), `crib-${id}`, () => setVisit(id, true));
     renderBrowse();
     if (selected.coords) map.focusCrib(selected.coords, !desktop.matches);
   }
@@ -484,15 +505,10 @@
   $("#share-map").addEventListener("click", showShare);
   $("#share-copy").addEventListener("click", copyShareLink);
   $("#visit").addEventListener("change", event => {
-    const id = selected.id;
-    if (event.currentTarget.checked) visited.add(id);
-    else visited.delete(id);
-    try { localStorage.setItem(storageKey, JSON.stringify([...visited])); storageAvailable = true; }
-    catch { storageAvailable = false; }
-    renderVisit();
-    renderPassport();
-    renderBrowse();
-    announcement(visited.has(id) ? `Stamp collected for ${selected.name}.` : `Stamp removed for ${selected.name}.`);
+    setVisit(selected.id, event.currentTarget.checked);
+  });
+  $("#light-visit").addEventListener("change", event => {
+    setVisit(lightStampId(selectedLight), event.currentTarget.checked);
   });
 
   if (typeof navigator.vibrate === "function") {
@@ -501,7 +517,7 @@
     const touchControls = [
       "button[data-view]", ".marker", ".crib-row", ".stamps button", "#shared-pins button",
       "#lights-toggle", "#lights-list button", "#lights-back", "#light-location",
-      "#visit", "#back", "#google",
+      ".stamp-button input", "#back", "#google",
       "#sort-nearby", "#reset-map", ".maplibregl-ctrl-group button",
       "#share-map", "#share-close", "#share-copy", "#map-sheet-toggle"
     ].join(", ");
@@ -511,7 +527,7 @@
       if (!touch || !(event.target instanceof Element)) return;
       const control = event.target.closest(touchControls);
       if (control && !control.matches(':disabled, [aria-disabled="true"]')) {
-        navigator.vibrate(control.id === "visit" ? 22 : 10);
+        navigator.vibrate(control.matches(".stamp-button input") ? 22 : 10);
       }
     }, {capture: true, passive: true});
   }

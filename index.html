@@ -88,7 +88,7 @@
             <progress id="passport-bar" max="40" value="0" aria-label="Crib Passport progress"></progress>
           </div>
         </div>
-        <p id="passport-note" class="passport-note">Mark a crib as visited to collect a stamp. Your passport is saved in this browser.</p>
+        <p id="passport-note" class="passport-note">React or mark a stop as visited to collect a stamp. Your passport is saved in this browser.</p>
         <ul id="stamps" class="stamps" aria-label="Collected stamps"></ul>
         <button class="primary passport-explore" type="button" data-view="list">Find a crib</button>
       </div>
@@ -111,7 +111,13 @@
         <p class="light-detail-label">Must-see Christmas lights</p>
         <h2 id="light-name" tabindex="-1"></h2>
         <p class="notice">Enjoy the decorations from the public road.</p>
-        <a id="light-location" class="secondary" target="_blank" rel="noopener noreferrer"></a>
+        <div class="detail-actions">
+          <a id="light-location" class="secondary" target="_blank" rel="noopener noreferrer"></a>
+          <label class="stamp-button">
+            <input id="light-visit" type="checkbox" switch aria-label="Visited">
+            <span id="light-visit-label" aria-hidden="true"></span>
+          </label>
+        </div>
         <div id="lights-reactions"></div>
       </div>
       <footer class="site-footer">

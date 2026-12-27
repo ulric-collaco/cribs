@@ -25,6 +25,7 @@
   const choices = new Map();
   const storagePrefix = "vasai.reactions.";
   let activeStop;
+  let stampVisit;
   let voter;
 
   function readStorage(key) {
@@ -69,8 +70,9 @@
     return {...await response.json(), expires: Date.now() + cacheAge};
   }
 
-  async function show(host, stop) {
+  async function show(host, stop, onVisit) {
     activeStop = stop;
+    stampVisit = onVisit;
     if (panel.parentNode !== host) host.append(panel);
     restoreCounts(stop);
     render(stop);
@@ -91,11 +93,13 @@
 
   async function vote(choice) {
     const stop = activeStop;
+    const onVisit = stampVisit;
     if (saving.has(stop)) return;
     const next = choice === selectedChoice(stop) ? 0 : choice;
     saving.add(stop);
     render(stop);
     let message = "";
+    let savedChoice = 0;
     try {
       voter ||= readStorage("voter") || crypto.randomUUID();
       writeStorage("voter", voter);
@@ -105,6 +109,7 @@
       catch { /* The current page already has the fresh counts. */ }
       choices.set(stop, live.choice);
       writeStorage(stop, live.choice);
+      savedChoice = live.choice;
       message = next ? "Reaction saved." : "Reaction removed.";
     } catch (error) {
       message = error.message === "429" ? "Voting is busy. Try again later." : "Couldn’t save your reaction. Try again.";
@@ -112,6 +117,7 @@
       saving.delete(stop);
       render(stop, message);
     }
+    if (savedChoice) onVisit();
   }
 
   buttons.forEach(button => button.addEventListener("click", () => vote(Number(button.dataset.reaction))));
