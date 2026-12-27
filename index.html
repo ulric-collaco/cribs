@@ -38,6 +38,7 @@
   <script defer src="data.js"></script>
   <script defer src="style.js"></script>
   <script defer src="maps.js"></script>
+  <script defer src="assets/reactions.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -102,6 +103,7 @@
             <span id="visit-label" aria-hidden="true"></span>
           </label>
         </div>
+        <div id="crib-reactions"></div>
         <div id="shared-pins" class="shared-pins" hidden></div>
         <div id="crib-photos" class="crib-photos" role="group" aria-label="Crib photos" hidden></div>
       </div>
@@ -110,6 +112,7 @@
         <h2 id="light-name" tabindex="-1"></h2>
         <p class="notice">Enjoy the decorations from the public road.</p>
         <a id="light-location" class="secondary" target="_blank" rel="noopener noreferrer"></a>
+        <div id="lights-reactions"></div>
       </div>
       <footer class="site-footer">
         <a href="https://github.com/ulric-collaco">Made by Ulric Collaco</a>
@@ -120,6 +123,20 @@
     <button type="button" data-view="explore" aria-current="page"></button>
     <button type="button" data-view="passport"></button>
   </nav>
+  <template id="stop-reactions">
+    <section class="stop-reactions" aria-label="Reactions">
+      <div class="reaction-buttons">
+        <button type="button" data-reaction="1" aria-pressed="false">
+          <span aria-hidden="true">👍</span> Liked it <span class="reaction-count"></span>
+        </button>
+        <button type="button" data-reaction="2" aria-pressed="false">
+          <span aria-hidden="true">♥</span> Loved it <span class="reaction-count"></span>
+        </button>
+      </div>
+      <p class="reaction-caption">Counts include editorial starting scores.</p>
+      <p class="reaction-status" role="status" hidden></p>
+    </section>
+  </template>
   <dialog id="share-dialog" class="share-dialog" aria-labelledby="share-title">
     <div class="share-heading">
       <h2 id="share-title">Share Vasai Cribs</h2>

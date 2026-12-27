@@ -1,0 +1,19 @@
+name = "vasai-cribs-reactions"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+account_id = "23ab12dd6b6ee433ec780d13bb4995d8"
+workers_dev = true
+preview_urls = false
+
+[vars]
+SITE_ORIGIN = "https://vasaicrib.vercel.app"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "vasai-cribs-reactions"
+database_id = "00dbee79-9d05-4db4-a50c-068b968bd523"
+
+[[ratelimits]]
+name = "VOTE_LIMIT"
+namespace_id = "347206221"
+simple = { limit = 30, period = 60 }

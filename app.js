@@ -233,6 +233,7 @@
     location.href = `https://www.google.com/maps/search/?api=1&query=${lat}%2C${lng}`;
     iconLabel(location, "external", "Open location");
     setView("lights", true);
+    window.trailReactions.show($("#lights-reactions"), `lights-${spot.id}`);
     renderBrowse();
     map.fit([...spot.outline, ...(spot.nearbyWater ?? [])], 18.6);
   }
@@ -269,6 +270,7 @@
     // The selected crib may come from the passport while an earlier search filter is active.
     if (!matchesSearch(selected, search.value.trim().toLowerCase())) search.value = "";
     setView("detail", true);
+    window.trailReactions.show($("#crib-reactions"), `crib-${selected.id}`);
     renderBrowse();
     if (selected.coords) map.focusCrib(selected.coords, !desktop.matches);
   }

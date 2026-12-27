@@ -1,6 +1,7 @@
 # Build output and local deployment metadata
 /dist/
 /.vercel/
+.wrangler/
 
 # Local dependencies and package-manager logs
 node_modules/
