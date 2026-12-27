@@ -17,6 +17,7 @@
     {area: "Remedy", name: "Remedy Church", coords: [72.80048834937297, 19.34896439813528]},
     {area: "Kiravali", name: "Kiravali Church", coords: [72.8238382, 19.3529256]},
     {area: "Nandakhal", name: "Holy Spirit Church", coords: [72.7833149, 19.4391117]},
+    {area: "Nanbhat", name: "St. Paul Church", coords: [72.7891625, 19.4270625]},
     {area: "Nirmal", name: "Holy Cross Church", coords: [72.7796418, 19.4022263]},
     {area: "Bhuigaon", name: "Holy Family Church", coords: [72.7771058, 19.3851753]}
   ];

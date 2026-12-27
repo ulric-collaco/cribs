@@ -23,7 +23,7 @@ window.cribs = [
   {
     "id": 7,
     "name": "Kokramwadi",
-    "photo": {"src":"assets/crib-photos/kokramwadi.webp","source":"https://vasaicribs.arkhai.in/uploads/cribs/crib-1797784491225-406c1a72.jpg"},
+    "photo": {"src":"assets/crib-photos/kokramwadi.webp"},
     "coords": [
       72.8054823,
       19.3545531
@@ -34,14 +34,14 @@ window.cribs = [
   {
     "id": 9,
     "name": "Dhamami Wadi",
-    "photo": {"src":"assets/crib-photos/dhamami-wadi.webp","source":"https://vasaicribs.arkhai.in/uploads/cribs/crib-1798297958533-4d3614b4.webp"},
+    "photo": {"src":"assets/crib-photos/dhamami-wadi.webp"},
     "coords": [72.812791, 19.34986],
     "maps": "https://www.google.com/maps/search/?api=1&query=19.34986%2C72.812791"
   },
   {
     "id": 12,
     "name": "Savarshet Wadi",
-    "photo": {"src":"assets/crib-photos/savarshet-wadi.webp","source":"https://vasaicribs.arkhai.in/uploads/cribs/crib-1798275626973-525cdee8.jpg"},
+    "photo": {"src":"assets/crib-photos/savarshet-wadi.webp"},
     "coords": [
       72.7935692,
       19.3533155
@@ -53,7 +53,7 @@ window.cribs = [
     "id": 15,
     "name": "R.V. Rose gardens",
     "aliases": ["Pimpalbhat Sangadbhat", "Pimpalbhat - Sangadbhat"],
-    "photo": {"src":"assets/crib-photos/rv-rose-gardens.webp","source":"https://vasaicribs.arkhai.in/uploads/cribs/crib-1798301511730-f5bd3152.webp"},
+    "photo": {"src":"assets/crib-photos/rv-rose-gardens.webp"},
     "coords": [
       72.8089241,
       19.3519305
@@ -64,7 +64,7 @@ window.cribs = [
   {
     "id": 17,
     "name": "Gaiwadi Village",
-    "photo": {"src":"assets/crib-photos/gaiwadi-village.webp","source":"https://vasaicribs.arkhai.in/uploads/cribs/crib-1798294534049-cef192b5.webp"},
+    "photo": {"src":"assets/crib-photos/gaiwadi-village.webp"},
     "coords": [
       72.7964307,
       19.3527874
@@ -105,7 +105,7 @@ window.cribs = [
   {
     "id": 21,
     "name": "Madi village",
-    "photo": {"src":"assets/crib-photos/madi-village.webp","source":"https://vasaicribs.arkhai.in/uploads/cribs/crib-1798306248233-498a736a.webp"},
+    "photo": {"src":"assets/crib-photos/madi-village.webp"},
     "coords": [
       72.7874732,
       19.3615685
@@ -116,14 +116,14 @@ window.cribs = [
   {
     "id": 22,
     "name": "Malewadi",
-    "photo": {"src":"assets/crib-photos/malewadi.webp","source":"https://vasaicribs.arkhai.in/uploads/cribs/crib-1798294056197-80d44ece.webp"},
+    "photo": {"src":"assets/crib-photos/malewadi.webp"},
     "coords": [72.7922472, 19.3530215],
     "maps": "https://www.google.com/maps/search/?api=1&query=19.3530215%2C72.7922472"
   },
   {
     "id": 24,
     "name": "Vakhare Wadi",
-    "photo": {"src":"assets/crib-photos/vakhare-wadi.webp","source":"https://vasaicribs.arkhai.in/uploads/cribs/crib-1798307119547-6b41a29b.webp"},
+    "photo": {"src":"assets/crib-photos/vakhare-wadi.webp"},
     "coords": [
       72.8068418,
       19.3569137
@@ -134,8 +134,8 @@ window.cribs = [
   {
     "id": 25,
     "name": "Naglai Wadi",
-    "photo": {"src":"assets/crib-photos/naglai-wadi.webp","source":"https://vasaicribs.arkhai.in/uploads/cribs/crib-1798244237147-eec7a8bb.webp","alt":"Naglai Wadi’s illuminated miniature crib"},
-    "gallery": [{"src":"assets/crib-photos/naglai-wadi-lights.webp","source":"https://vasaicribs.arkhai.in/uploads/cribs/crib-1798291013255-49d91e4a.webp","alt":"Christmas lights along the water at Naglai Wadi"}],
+    "photo": {"src":"assets/crib-photos/naglai-wadi.webp","alt":"Naglai Wadi’s illuminated miniature crib"},
+    "gallery": [{"src":"assets/crib-photos/naglai-wadi-lights.webp","alt":"Christmas lights along the water at Naglai Wadi"}],
     "coords": [
       72.7965239,
       19.3686956
@@ -156,7 +156,7 @@ window.cribs = [
   {
     "id": 28,
     "name": "Bhatghar Wadi",
-    "photo": {"src":"assets/crib-photos/bhatghar-wadi.webp","source":"https://vasaicribs.arkhai.in/uploads/cribs/crib-1798299852640-709984b4.webp"},
+    "photo": {"src":"assets/crib-photos/bhatghar-wadi.webp"},
     "coords": [
       72.7945157,
       19.3553613
@@ -181,7 +181,7 @@ window.cribs = [
   {
     "id": 30,
     "name": "Holbhatwadi Village Crib",
-    "photo": {"src":"assets/crib-photos/holbhatwadi.webp","source":"https://vasaicribs.arkhai.in/uploads/cribs/crib-1798303883490-181d2a15.webp"},
+    "photo": {"src":"assets/crib-photos/holbhatwadi.webp"},
     "aliases": ["Holbhat Wadi", "Remedy"],
     "coords": [72.798694, 19.351193],
     "maps": "https://www.google.com/maps/search/?api=1&query=19.351193%2C72.798694"
@@ -190,7 +190,7 @@ window.cribs = [
     "id": 32,
     "name": "Chittarbhat–Tarbhat–Porbodi",
     "aliases": ["Chittarbhat Tarbhat Porbodi", "Perbodi", "Papdy", "Papdi"],
-    "photo": {"src":"assets/crib-photos/chittarbhat-tarbhat-porbodi.webp","source":"https://vasaicribs.arkhai.in/uploads/cribs/crib-1798300732940-d9be23f9.webp"},
+    "photo": {"src":"assets/crib-photos/chittarbhat-tarbhat-porbodi.webp"},
     "coords": [
       72.8077483,
       19.3492944
@@ -201,7 +201,7 @@ window.cribs = [
   {
     "id": 33,
     "name": "Sagarshet Wadi",
-    "photo": {"src":"assets/crib-photos/sagarshet-wadi.webp","source":"https://vasaicribs.arkhai.in/uploads/cribs/crib-1798299706569-46f2e604.webp"},
+    "photo": {"src":"assets/crib-photos/sagarshet-wadi.webp"},
     "coords": [
       72.8086,
       19.347882
@@ -223,7 +223,7 @@ window.cribs = [
   {
     "id": 37,
     "name": "Newcastle Kiravali",
-    "photo": {"src":"assets/crib-photos/newcastle-kiravali.webp","source":"https://vasaicribs.arkhai.in/uploads/cribs/crib-1798295239560-0dcf98a6.jpg"},
+    "photo": {"src":"assets/crib-photos/newcastle-kiravali.webp"},
     "coords": [
       72.82356,
       19.353064
@@ -234,7 +234,7 @@ window.cribs = [
   {
     "id": 39,
     "name": "Souzali Talav",
-    "photo": {"src":"assets/crib-photos/souzali-talav.webp","source":"https://vasaicribs.arkhai.in/uploads/cribs/crib-1798306120386-770812b5.webp"},
+    "photo": {"src":"assets/crib-photos/souzali-talav.webp"},
     "coords": [
       72.7838329,
       19.4176851
@@ -262,7 +262,7 @@ window.cribs = [
   {
     "id": 43,
     "name": "Ghogale Wadi Crib",
-    "photo": {"src":"assets/crib-photos/ghogale-wadi-crib.webp","source":"https://vasaicribs.arkhai.in/uploads/cribs/crib-1798236013335-c32a28db.webp"},
+    "photo": {"src":"assets/crib-photos/ghogale-wadi-crib.webp"},
     "aliases": ["Sandor", "St. Dominic Road"],
     "coords": [72.796073, 19.349336],
     "maps": "https://www.google.com/maps/search/?api=1&query=19.349336%2C72.796073"
@@ -270,7 +270,7 @@ window.cribs = [
   {
     "id": 45,
     "name": "Crib by Melroy Gonsalves",
-    "photo": {"src":"assets/crib-photos/melroy-gonsalves.webp","source":"https://vasaicribs.arkhai.in/uploads/cribs/crib-1798271744755-c179b61d.jpg"},
+    "photo": {"src":"assets/crib-photos/melroy-gonsalves.webp"},
     "aliases": ["Melroy Gonsalves Crib", "Papdy", "Papdi"],
     "coords": [72.811231, 19.351965],
     "maps": "https://www.google.com/maps/search/?api=1&query=19.351965%2C72.811231",
@@ -279,7 +279,7 @@ window.cribs = [
   {
     "id": 46,
     "name": "Hope House",
-    "photo": {"src":"assets/crib-photos/hope-house.webp","source":"https://vasaicribs.arkhai.in/uploads/cribs/crib-1798258419934-ddee1234.webp"},
+    "photo": {"src":"assets/crib-photos/hope-house.webp"},
     "aliases": ["Merces", "Victor Dabre Ground"],
     "coords": [72.789813, 19.355449],
     "maps": "https://www.google.com/maps/search/?api=1&query=19.355449%2C72.789813",
@@ -296,7 +296,7 @@ window.cribs = [
   {
     "id": 48,
     "name": "Sutarbhat Village Crib",
-    "photo": {"src":"assets/crib-photos/sutarbhat-village-crib.webp","source":"https://vasaicribs.arkhai.in/uploads/cribs/crib-1798290522433-b7bfdf7d.webp"},
+    "photo": {"src":"assets/crib-photos/sutarbhat-village-crib.webp"},
     "aliases": ["Sandor", "Kharbhat"],
     "coords": [72.79983, 19.366731],
     "maps": "https://www.google.com/maps/search/?api=1&query=19.366731%2C72.79983",
@@ -305,11 +305,28 @@ window.cribs = [
   {
     "id": 49,
     "name": "Ixora House",
-    "photo": {"src":"assets/crib-photos/ixora-house.webp","source":"https://vasaicribs.arkhai.in/uploads/cribs/crib-1798291811003-4f595999.webp"},
+    "photo": {"src":"assets/crib-photos/ixora-house.webp"},
     "aliases": ["Acton Cross", "Sandor"],
     "coords": [72.80044, 19.361643],
     "maps": "https://www.google.com/maps/search/?api=1&query=19.361643%2C72.80044",
     "placeNote": "Acton Cross, Sandor."
+  },
+  {
+    "id": 50,
+    "name": "Ghosali Crib",
+    "aliases": ["Ghosali Cross", "Nandakhal"],
+    "coords": [72.785089, 19.435572],
+    "maps": "https://www.google.com/maps/search/?api=1&query=19.435572%2C72.785089",
+    "placeNote": "At Ghosali Cross, Nandakhal."
+  },
+  {
+    "id": 51,
+    "name": "Merodi Wadi",
+    "photo": {"src":"assets/crib-photos/merodi-wadi.webp","alt":"The roadside Christmas display at Merodi Wadi"},
+    "aliases": ["Merces", "Green Garden Restaurant"],
+    "coords": [72.793573, 19.359727],
+    "maps": "https://www.google.com/maps/search/?api=1&query=19.359727%2C72.793573",
+    "placeNote": "Near Green Garden Restaurant, Merces."
   }
 ];
 

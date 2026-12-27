@@ -49,6 +49,7 @@ Project handoff for the 2026 Christmas season. Updated 24 December 2026.
 | Merces | Our Lady of Mercy Church | `72.7916252, 19.3535001` |
 | Kiravali | Kiravali Church (local source) | `72.8238382, 19.3529256` |
 | Nandakhal | Holy Spirit Church | `72.7833149, 19.4391117` |
+| Nanbhat | St. Paul Church | `72.7891625, 19.4270625` |
 | Nirmal | Holy Cross Church | `72.7796418, 19.4022263` |
 | Bhuigaon | Holy Family Church | `72.7771058, 19.3851753` |
 
@@ -61,16 +62,14 @@ Project handoff for the 2026 Christmas season. Updated 24 December 2026.
 
 ### Pins still to confirm
 
-The dataset has **31 listings with pins**. The December 26 additions include Rumao World School, Ghogale Wadi Crib, the restored Holbhatwadi and Papdy Cathedral cribs, Melroy Gonsalves' crib, Hope House, Sutarbhat Village Crib, and Ixora House. Asher House, Digha Kokram Wadi, Dolbhat, Olumwadi, and Kalbhat Wadi were removed. Punadi–Balodi–Zalodi uses the user-confirmed lane end off Augustine Colaco Road. Kokramwadi uses the supplied Casa de Joe pin. Published pins can represent a village, church grounds or a named meeting point.
+The dataset has **33 listings with pins**, including Ghosali Crib at Ghosali Cross and Merodi Wadi near Green Garden Restaurant. The December 26 additions include Rumao World School, Ghogale Wadi Crib, the restored Holbhatwadi and Papdy Cathedral cribs, Melroy Gonsalves' crib, Hope House, Sutarbhat Village Crib, and Ixora House. Asher House, Digha Kokram Wadi, Dolbhat, Olumwadi, and Kalbhat Wadi were removed. Punadi–Balodi–Zalodi uses the user-confirmed lane end off Augustine Colaco Road. Kokramwadi uses the supplied Casa de Joe pin. Published pins can represent a village, church grounds or a named meeting point.
 
-Dhamami Wadi and Malewadi use the current community-map coordinates. Pimpalbhat Sangadbhat is searchable under R.V. Rose Gardens because both listings had the same pin. Passport stamps saved under Pimpalbhat are carried over. [Current community crib listings](https://vasaicribs.arkhai.in/api/cribs)
+Pimpalbhat Sangadbhat is searchable under R.V. Rose Gardens because both listings had the same pin. Passport stamps saved under Pimpalbhat are carried over.
 
-## 2026 guide cross-check
+## Directory, Christmas lights and sharing
 
-- At the time of comparison, Farmhouse listed 23 wadi entries. Its Kokramwadi and Digha Kokram Wadi entry combined two trail records. The guides' Tivali Wadi pins differ by about 670 m. [Farmhouse crib guide](https://farmhousevasai.com/vasai-christmas-cribs/#locations)
-- Arkhai's live feed listed 39 stops at the time of comparison. Thirty-two matched by name or area, including likely aliases such as Paltodi Kondar Cross for Kondarwadi. The two guides' coordinates differed by about 3.8 km for Holy Spirit Church and 2.8 km for Merces. [Arkhai's live crib listings](https://vasaicribs.arkhai.in/api/cribs)
-- The directory shows square-cornered, lazy-loaded WebP photos in a two-column grid with captions centered beneath them. Listings without photos use the standard row. Near me keeps distance order. Only Arkhai gallery photos appear on the site. The crib details show the available photos, including Sutarbhat's full image and both Naglai Wadi views. Source references are kept in the project data. [Arkhai crib gallery](https://vasaicribs.arkhai.in/)
-- The collapsed Must-see Christmas lights button opens the links for Motha Cross, Bangli Gunnaka Road, and Digha Cross. The Digha Cross area follows the supplied outline along Sagarshet Petrol Pump Road and toward Kokram Wadi Digha Road. The translucent green shapes remain visible throughout the zoom range. The colored bulbs on a twisted cord are visible from zoom 14.4. The shapes are selectable on the map. Lights have no standalone pin or passport stamp.
+- The directory shows square-cornered, lazy-loaded WebP photos in a two-column grid with captions centered beneath them. Listings without photos use the standard row. Near me keeps distance order. The crib details show available photos, including Sutarbhat's full image and both Naglai Wadi views.
+- The collapsed Must-see Christmas lights button opens the links for Motha Cross, Bangli Gunnaka Road, and Digha Cross. The Digha Cross area follows the supplied outline along Sagarshet Petrol Pump Road and toward Kokram Wadi Digha Road. The translucent green shapes remain visible throughout the zoom range. The colored bulbs on a twisted cord are visible from zoom 14.4. Select a shape on the map to open its details. Both cribs and lights support passport stamps.
 - Share sits below the map controls. It opens a bottom sheet on phones with a locally generated QR code, a selectable URL, and a **Copy link** button. A shared URL opens the selected crib (`?crib=<id>`) or lights stop (`?lights=<id>`). The map overview shares the homepage. QR generation adds no outside request, and share links contain only the public stop identifier.
 
 ## Search visibility
