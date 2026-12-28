@@ -105,7 +105,8 @@ window.cribs = [
   {
     "id": 21,
     "name": "Madi village",
-    "photo": {"src":"assets/crib-photos/madi-village.webp"},
+    "photo": {"src":"assets/crib-photos/madi-village-2026.webp"},
+    "gallery": [{"src":"assets/crib-photos/madi-village-2026-2.webp"}],
     "coords": [
       72.7874732,
       19.3615685
