@@ -13,6 +13,7 @@
     "crib-35": [6, 4], "crib-37": [16, 11], "crib-39": [5, 4], "crib-40": [8, 5],
     "crib-41": [4, 3], "crib-43": [17, 14], "crib-45": [20, 17], "crib-46": [19, 18],
     "crib-47": [6, 3], "crib-48": [8, 6], "crib-49": [7, 5], "crib-50": [8, 5], "crib-51": [7, 4],
+    "crib-52": [6, 4],
     "lights-holi-rangao": [12, 10], "lights-chauriwadi-atodiwadi": [13, 11], "lights-digha-cross": [15, 12]
   };
   const panel = document.querySelector("#stop-reactions").content.firstElementChild.cloneNode(true);
