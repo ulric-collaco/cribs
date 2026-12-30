@@ -192,6 +192,7 @@ window.cribs = [
     "name": "Chittarbhat–Tarbhat–Porbodi",
     "aliases": ["Chittarbhat Tarbhat Porbodi", "Perbodi", "Papdy", "Papdi"],
     "photo": {"src":"assets/crib-photos/chittarbhat-tarbhat-porbodi.webp"},
+    "gallery": [{"src":"assets/crib-photos/chittarbhat-tarbhat-porbodi-night.webp","alt":"The illuminated Chittarbhat crib and miniature village at night"}],
     "coords": [
       72.8077483,
       19.3492944
@@ -202,7 +203,11 @@ window.cribs = [
   {
     "id": 33,
     "name": "Sagarshet Wadi",
-    "photo": {"src":"assets/crib-photos/sagarshet-wadi.webp"},
+    "photo": {"src":"assets/crib-photos/sagarshet-wadi-2026.webp"},
+    "gallery": [
+      {"src":"assets/crib-photos/sagarshet-wadi-2026-2.webp"},
+      {"src":"assets/crib-photos/sagarshet-wadi-2026-3.webp"}
+    ],
     "coords": [
       72.8086,
       19.347882
@@ -267,15 +272,6 @@ window.cribs = [
     "aliases": ["Sandor", "St. Dominic Road"],
     "coords": [72.796073, 19.349336],
     "maps": "https://www.google.com/maps/search/?api=1&query=19.349336%2C72.796073"
-  },
-  {
-    "id": 45,
-    "name": "Crib by Melroy Gonsalves",
-    "photo": {"src":"assets/crib-photos/melroy-gonsalves.webp"},
-    "aliases": ["Melroy Gonsalves Crib", "Papdy", "Papdi"],
-    "coords": [72.811231, 19.351965],
-    "maps": "https://www.google.com/maps/search/?api=1&query=19.351965%2C72.811231",
-    "placeNote": "Beside Papdy Church."
   },
   {
     "id": 46,
@@ -434,6 +430,41 @@ window.christmasLights = [
       [72.8017466, 19.3553431],
       [72.8016864, 19.3552627],
       [72.8016914, 19.3551065]
+    ]
+  },
+  {
+    "id": "sagarshet-wadi",
+    "name": "Sagarshet Wadi Christmas Lights",
+    "coords": [72.8075512, 19.3477004],
+    "outline": [
+      [72.8062811, 19.3489896],
+      [72.80631, 19.3491257],
+      [72.8064736, 19.3492075],
+      [72.8066275, 19.3491984],
+      [72.8068296, 19.3489896],
+      [72.8071663, 19.3484176],
+      [72.807378, 19.3481816],
+      [72.8075801, 19.3480273],
+      [72.8078399, 19.3480454],
+      [72.8083787, 19.3480454],
+      [72.8084845, 19.3479274],
+      [72.8083787, 19.3478275],
+      [72.8082247, 19.3477277],
+      [72.8079938, 19.3475461],
+      [72.8081959, 19.3472193],
+      [72.8083883, 19.3469651],
+      [72.808523, 19.3467381],
+      [72.8085423, 19.3465475],
+      [72.8084942, 19.346375],
+      [72.8083883, 19.3462479],
+      [72.8082632, 19.3462388],
+      [72.8080708, 19.3464839],
+      [72.807734, 19.3470922],
+      [72.8073107, 19.3477731],
+      [72.8071279, 19.3480817],
+      [72.8067141, 19.3486446],
+      [72.8065121, 19.3489442],
+      [72.8062811, 19.3489896]
     ]
   }
 ];

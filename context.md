@@ -57,19 +57,19 @@ Project handoff for the 2026 Christmas season. Updated 24 December 2026.
 
 - The map opens over Vasai and can be panned outside the trail area at any zoom. The crib list, Google Maps links and passport are available to everyone. **Near me** requires a permitted fix inside the GPS service area and shows a blue location dot. The app rejects GPS readings with accuracy worse than 350 m and responds when the visitor crosses the boundary.
 - Kokramwadi uses the supplied Casa de Joe pin at `[72.8054823, 19.3545531]` for the map and location link. [Google Maps pin](https://maps.app.goo.gl/JzW1SPPYKyVFeE6J8)
-- Sagarshet Wadi uses the lane marked by the user at `[72.808600, 19.347882]`. Chittarbhat–Tarbhat–Porbodi uses the existing Chittarbhat pin `[72.8077483, 19.3492944]`. Both galleries show the same display, so the listing keeps its existing passport ID.
+- Sagarshet Wadi uses the lane marked by the user at `[72.808600, 19.347882]`. Chittarbhat–Tarbhat–Porbodi keeps its existing pin at `[72.8077483, 19.3492944]` and its Passport ID.
 - `data.js` uses `[longitude, latitude]` coordinates. Keep a crib's ID when correcting its details. When a 2026 organizer or an on-site public entrance pin confirms a location, update the coordinate and Google Maps link together and clear any outdated pin status. 
 
 ### Pins still to confirm
 
-The dataset has **34 listings with pins**, including Gunnaka off Giriz–Nirmal Road, Ghosali Crib at Ghosali Cross, and Merodi Wadi near Green Garden Restaurant. The December 26 additions include Rumao World School, Ghogale Wadi Crib, the restored Holbhatwadi and Papdy Cathedral cribs, Melroy Gonsalves' crib, Hope House, Sutarbhat Village Crib, and Ixora House. Asher House, Digha Kokram Wadi, Dolbhat, Olumwadi, and Kalbhat Wadi were removed. Punadi–Balodi–Zalodi uses the user-confirmed lane end off Augustine Colaco Road. Kokramwadi uses the supplied Casa de Joe pin. Published pins can represent a village, church grounds or a named meeting point.
+The dataset has **33 listings with pins**, including Gunnaka off Giriz–Nirmal Road, Ghosali Crib at Ghosali Cross, and Merodi Wadi near Green Garden Restaurant. The December 26 additions include Rumao World School, Ghogale Wadi Crib, the restored Holbhatwadi and Papdy Cathedral cribs, Hope House, Sutarbhat Village Crib, and Ixora House. Asher House, Digha Kokram Wadi, Dolbhat, Olumwadi, and Kalbhat Wadi were removed. Punadi–Balodi–Zalodi uses the user-confirmed lane end off Augustine Colaco Road. Kokramwadi uses the supplied Casa de Joe pin. Published pins can represent a village, church grounds or a named meeting point.
 
 Pimpalbhat Sangadbhat is searchable under R.V. Rose Gardens because both listings had the same pin. Passport stamps saved under Pimpalbhat are carried over.
 
 ## Directory, Christmas lights and sharing
 
 - The directory shows square-cornered, lazy-loaded WebP photos in a two-column grid with captions centered beneath them. Listings without photos use the standard row. Near me keeps distance order. The crib details show available photos, including Sutarbhat's full image and both Naglai Wadi views.
-- The collapsed Must-see Christmas lights button opens the links for Motha Cross, Bangli Gunnaka Road, and Digha Cross. The Digha Cross area follows the supplied outline along Sagarshet Petrol Pump Road and toward Kokram Wadi Digha Road. The translucent green shapes remain visible throughout the zoom range. The colored bulbs on a twisted cord are visible from zoom 14.4. Select a shape on the map to open its details. Both cribs and lights support passport stamps.
+- Must-see Christmas lights lists Motha Cross, Bangli Gunnaka Road, Digha Cross, and Sagarshet Wadi Christmas Lights. The Sagarshet Wadi outline follows Sagarshet Petrol Pump Road toward Bassein Road and includes the lane toward the crib. The translucent green shapes remain visible throughout the zoom range. The colored bulbs on a twisted cord are visible from zoom 14.4. Select a shape on the map to open its details. Both cribs and lights support passport stamps.
 - Share sits below the map controls. It opens a bottom sheet on phones with a locally generated QR code, a selectable URL, and a **Copy link** button. A shared URL opens the selected crib (`?crib=<id>`) or lights stop (`?lights=<id>`). The map overview shares the homepage. QR generation adds no outside request, and share links contain only the public stop identifier.
 
 ## Search visibility
