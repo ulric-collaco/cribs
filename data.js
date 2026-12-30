@@ -317,15 +317,6 @@ window.cribs = [
     "placeNote": "At Ghosali Cross, Nandakhal."
   },
   {
-    "id": 51,
-    "name": "Merodi Wadi",
-    "photo": {"src":"assets/crib-photos/merodi-wadi.webp","alt":"The roadside Christmas display at Merodi Wadi"},
-    "aliases": ["Merces", "Green Garden Restaurant"],
-    "coords": [72.793573, 19.359727],
-    "maps": "https://www.google.com/maps/search/?api=1&query=19.359727%2C72.793573",
-    "placeNote": "Near Green Garden Restaurant, Merces."
-  },
-  {
     "id": 52,
     "name": "Gunnaka",
     "aliases": ["Bangli Gunnaka Road", "Giriz–Nirmal Road"],

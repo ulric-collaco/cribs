@@ -32,6 +32,10 @@ input:focus-visible { outline-offset: 0; }
 .stop-reactions { margin-block: 12px; }
 .reaction-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .reaction-buttons button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   min-height: 44px;
   padding: 6px 4px;
   border: 1px solid var(--line);
@@ -45,7 +49,8 @@ input:focus-visible { outline-offset: 0; }
   background: var(--pine);
   color: var(--white);
 }
-.reaction-count { margin-inline-start: .15em; font-variant-numeric: tabular-nums; }
+.reaction-icon { width: 18px; height: 18px; flex: 0 0 auto; }
+.reaction-count { font-variant-numeric: tabular-nums; }
 .reaction-status { margin: 4px 0 0; text-align: center; font-size: .75rem; color: var(--muted); }
 .passport-cover p { margin: 0; color: var(--gold); font-size: .79rem; font-weight: 720; }
 h1, h2 { font-family: Georgia, serif; font-weight: 600; line-height: 1.06; margin: 0; letter-spacing: -.035em; }

@@ -62,7 +62,7 @@ Project handoff for the 2026 Christmas season. Updated 24 December 2026.
 
 ### Pins still to confirm
 
-The dataset has **33 listings with pins**, including Gunnaka off Giriz–Nirmal Road, Ghosali Crib at Ghosali Cross, and Merodi Wadi near Green Garden Restaurant. The December 26 additions include Rumao World School, Ghogale Wadi Crib, the restored Holbhatwadi and Papdy Cathedral cribs, Hope House, Sutarbhat Village Crib, and Ixora House. Asher House, Digha Kokram Wadi, Dolbhat, Olumwadi, and Kalbhat Wadi were removed. Punadi–Balodi–Zalodi uses the user-confirmed lane end off Augustine Colaco Road. Kokramwadi uses the supplied Casa de Joe pin. Published pins can represent a village, church grounds or a named meeting point.
+The dataset has **32 listings with pins**, including Gunnaka off Giriz–Nirmal Road and Ghosali Crib at Ghosali Cross. The December 26 additions include Rumao World School, Ghogale Wadi Crib, the restored Holbhatwadi and Papdy Cathedral cribs, Hope House, Sutarbhat Village Crib, and Ixora House. Asher House, Digha Kokram Wadi, Dolbhat, Olumwadi, and Kalbhat Wadi were removed. Punadi–Balodi–Zalodi uses the user-confirmed lane end off Augustine Colaco Road. Kokramwadi uses the supplied Casa de Joe pin. Published pins can represent a village, church grounds or a named meeting point.
 
 Pimpalbhat Sangadbhat is searchable under R.V. Rose Gardens because both listings had the same pin. Passport stamps saved under Pimpalbhat are carried over.
 

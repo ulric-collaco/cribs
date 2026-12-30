@@ -133,10 +133,16 @@
     <section class="stop-reactions" aria-label="Reactions">
       <div class="reaction-buttons">
         <button type="button" data-reaction="1" aria-pressed="false">
-          <span aria-hidden="true">👍</span> Liked it <span class="reaction-count"></span>
+          <svg class="reaction-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 10v10m0-10 4-6a1.5 1.5 0 0 1 2.7 1.2L13 9h5a2 2 0 0 1 2 2.4l-1.2 7a2 2 0 0 1-2 1.6H5a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2h2Z"/>
+          </svg>
+          <span>Liked it</span><span class="reaction-count"></span>
         </button>
         <button type="button" data-reaction="2" aria-pressed="false">
-          <span aria-hidden="true">♥</span> Loved it <span class="reaction-count"></span>
+          <svg class="reaction-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 8.8c0 3.4-3.8 6.5-8 10.2-4.2-3.7-8-6.8-8-10.2a4.3 4.3 0 0 1 8-2.2 4.3 4.3 0 0 1 8 2.2Z"/>
+          </svg>
+          <span>Loved it</span><span class="reaction-count"></span>
         </button>
       </div>
       <p class="reaction-status" role="status" hidden></p>
