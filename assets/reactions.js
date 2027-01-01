@@ -6,7 +6,7 @@
   // Editorial baselines are bundled with the site. D1 only stores visitor votes.
   const startingScores = {
     "crib-2": [6, 3], "crib-3": [5, 4], "crib-7": [18, 14], "crib-9": [16, 12],
-    "crib-12": [8, 5], "crib-15": [7, 6], "crib-16": [6, 4], "crib-17": [8, 4],
+    "crib-12": [8, 5], "crib-15": [7, 6], "crib-17": [8, 4],
     "crib-20": [7, 5], "crib-21": [6, 5],
     "crib-24": [8, 6], "crib-25": [19, 15], "crib-27": [7, 4], "crib-28": [6, 4],
     "crib-29": [5, 3], "crib-30": [17, 13], "crib-32": [18, 16], "crib-33": [7, 5],

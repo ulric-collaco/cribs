@@ -326,6 +326,14 @@ window.cribs = [
     "photo": {"src":"assets/crib-photos/gaitalav.webp","alt":"Gaitalav illuminated miniature Christmas crib at night"},
     "coords": [72.7897672, 19.3550815],
     "maps": "https://www.google.com/maps/search/?api=1&query=19.3550815%2C72.7897672"
+  },
+  {
+    "id": 56,
+    "name": "Kondale - Visrodi",
+    "photo": {"src":"assets/crib-photos/kondale-visrodi.webp","alt":"Kondale - Visrodi illuminated Nativity crib beneath a wooden log arch with hills and castle"},
+    "coords": [72.8044314, 19.3606066],
+    "maps": "https://maps.app.goo.gl/bPZYXVnhJHryfwkE8?g_st=ac",
+    "original": "https://maps.app.goo.gl/bPZYXVnhJHryfwkE8?g_st=ac"
   }
 ];
 
