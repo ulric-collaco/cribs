@@ -150,6 +150,7 @@ h1, h2 { font-size: 1.8rem; }
 .panel-heading { display: flex; gap: 9px; justify-content: space-between; align-items: center; }
 .nearby, .back, .close-route { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 46px; padding: 0 9px; background: none; border: 0; font-weight: 700; }
 .nearby, .back { font-size: .88rem; }
+.nearby[aria-pressed="true"] { background: var(--pine); color: var(--white); border-radius: 9px; }
 .nearby .icon, .back .icon { width: 18px; height: 18px; }
 .search-box { display: flex; gap: 9px; align-items: center; min-height: 49px; margin: 11px 0; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); }
 .search-box input { width: 100%; min-width: 0; height: 47px; border: 0; background: transparent; padding: 0 4px; }
@@ -180,6 +181,9 @@ h1, h2 { font-size: 1.8rem; }
   background: var(--pine-dark);
 }
 .crib-photo-item .row-copy { padding: 7px 3px 4px; overflow-wrap: anywhere; }
+.crib-photo-placeholder { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; background: #dceedf; color: var(--pine-dark); }
+.crib-photo-placeholder .icon { width: 38px; height: 38px; }
+.crib-photo-placeholder.visited { background: #f6dade; color: var(--wine-shadow); }
 .crib-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
 .crib-photos .crib-photo:only-child { grid-column: 1 / -1; aspect-ratio: auto; max-height: min(56vh, 450px); object-fit: contain; background: transparent; }
 .row-sign { flex: 0 0 35px; height: 35px; display: grid; place-items: center; border-radius: 50%; color: #845022; background: #f0e5c7; }
@@ -286,6 +290,7 @@ h1, h2 { font-size: 1.8rem; }
     background: #799286;
   }
   .map-focused:not(.sheet-expanded)[data-view="explore"] .crib-photo-item .crib-photo { height: 64px; }
+  .map-focused:not(.sheet-expanded)[data-view="explore"] .crib-photo-placeholder { height: 64px; }
   .map-focused :is(#detail-name, #light-name) { margin-bottom: 8px; font-size: 1.55rem; }
   .map-focused :is(#detail-note, #lights-detail .notice) { margin-block: 4px 8px; padding: 7px 9px; }
 }

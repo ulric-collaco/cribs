@@ -151,6 +151,12 @@
       if (crib.photo) {
         item.className = "crib-photo-item";
         button.append(cribPhoto(crib.photo), copy);
+      } else if (withDistance) {
+        item.className = "crib-photo-item";
+        const placeholder = element("span", "", `crib-photo-placeholder${stamped ? " visited" : ""}`);
+        placeholder.setAttribute("aria-hidden", "true");
+        placeholder.innerHTML = icon[stamped ? "check" : crib.coords ? "star" : "pin"];
+        button.append(placeholder, copy);
       } else {
         const sign = element("span", "", `row-sign${stamped ? " visited" : ""}`);
         sign.innerHTML = icon[stamped ? "check" : crib.coords ? "star" : "pin"];
@@ -363,7 +369,7 @@
   function renderLocation() {
     const busy = locationState === "working";
     $("#sort-nearby").disabled = busy;
-    iconLabel($("#sort-nearby"), "locate", busy ? "Locating…" : "Near me");
+    iconLabel($("#sort-nearby"), "locate", busy ? "Locating…" : sortByDistance && canLocate() ? "Near me: On" : "Near me");
     const showDetail = hasPin(selected) && Boolean(locationMessage);
     $("#detail-location").hidden = !showDetail;
     $("#detail-location").textContent = locationMessage;
@@ -428,8 +434,17 @@
     }
     if (canLocate()) {
       sortByDistance = !sortByDistance;
+      if (!sortByDistance) {
+        if (locationWatch !== null) navigator.geolocation.clearWatch(locationWatch);
+        locationWatch = null;
+        pendingNearby = false;
+        locationState = "off";
+        locationMessage = "";
+        clearLocationFix();
+      }
       openView("explore", sortByDistance ? "nearby" : undefined);
       if (!sortByDistance) map.reset();
+      renderLocation();
       return;
     }
     if (locationWatch !== null) navigator.geolocation.clearWatch(locationWatch);

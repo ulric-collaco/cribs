@@ -47,7 +47,7 @@ if (require.main === module) {
   }
   fs.mkdirSync(output, {recursive: true});
   fs.writeFileSync(path.join(output, "index.html"), index);
-  for (const file of ["app.css", "app.js", "data.js", "maps.js", "style.js", "robots.txt", "sitemap.xml", "favicon.ico", "assets"]) {
+  for (const file of ["app.css", "app.js", "season-year.js", "data.js", "maps.js", "style.js", "robots.txt", "sitemap.xml", "favicon.ico", "assets"]) {
     fs.cpSync(path.join(source, file), path.join(output, file), {recursive: true});
   }
 }
