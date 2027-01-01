@@ -81,16 +81,6 @@ window.cribs = [
     "placeNote": "The pin marks the cathedral grounds in Papdy."
   },
   {
-    "id": 19,
-    "name": "Ghogale Wadi",
-    "coords": [
-      72.7965239,
-      19.3485704
-    ],
-    "maps": "https://www.google.com/maps/search/?api=1&query=19.3485704%2C72.7965239",
-    "original": "https://www.google.com/maps/place/Ghogale+Wadi,+Mudi,+Palmar+Wadi,+Vasai+West,+Vasai-Virar,+Maharashtra+401201/@19.3488287,72.7936198,17z/data=!3m1!4b1!4m6!3m5!1s0x3be7add3c7b03061:0x2ea63c5a1183d894!8m2!3d19.3485704!4d72.7965239!16s%2Fg%2F1jkytz97q"
-  },
-  {
     "id": 20,
     "name": "Holy Spirit Church Crib",
     "coords": [
@@ -167,17 +157,19 @@ window.cribs = [
   },
   {
     "id": 29,
-    "name": "Punadi–Balodi–Zalodi",
+    "name": "PBZ crib",
+    "photo": {"src":"assets/crib-photos/pbz-crib.jpg", "alt":"The illuminated PBZ crib and miniature village"},
     "aliases": [
+      "Punadi–Balodi–Zalodi",
       "Punadi Balodi Zalodi",
-      "Balodi Wadi"
+      "Balodi Wadi",
+      "Zalodi Wadi"
     ],
     "coords": [
-      72.7915344,
-      19.3577
+      72.790546875,
+      19.3570875
     ],
-    "maps": "https://www.google.com/maps/search/?api=1&query=19.3577%2C72.7915344",
-    "placeNote": "The pin marks the end of the lane off Augustine Colaco Road."
+    "maps": "https://www.google.com/maps/search/?api=1&query=9Q4R%2BR6M%2C%20Zalodi%20Wadi%2C%20Vasai%20West"
   },
   {
     "id": 30,
@@ -261,6 +253,8 @@ window.cribs = [
   {
     "id": 41,
     "name": "Loni Basrodi Wadi",
+    "photo": {"src":"assets/crib-photos/loni-basrodi-wadi-1.jpg", "alt":"Loni Basrodi Wadi crib illuminated beside the water"},
+    "gallery": [{"src":"assets/crib-photos/loni-basrodi-wadi-2.jpg", "alt":"A wider view of the lights and crib at Loni Basrodi Wadi"}],
     "coords": [72.7933985, 19.3664834],
     "maps": "https://maps.app.goo.gl/rNS4NwhgWdVGR7A49?g_st=ac",
     "original": "https://maps.app.goo.gl/rNS4NwhgWdVGR7A49?g_st=ac"
@@ -322,6 +316,20 @@ window.cribs = [
     "aliases": ["Bangli Gunnaka Road", "Giriz–Nirmal Road"],
     "coords": [72.796784, 19.366873],
     "maps": "https://www.google.com/maps/search/?api=1&query=19.366873%2C72.796784"
+  },
+  {
+    "id": 53,
+    "name": "Salbhat Wadi",
+    "coords": [72.788081, 19.3724851],
+    "maps": "https://maps.app.goo.gl/MD3swQWsC944vJ288?g_st=ac",
+    "original": "https://maps.app.goo.gl/MD3swQWsC944vJ288?g_st=ac"
+  },
+  {
+    "id": 54,
+    "name": "Katol Wadi",
+    "coords": [72.7890174, 19.3589722],
+    "maps": "https://maps.app.goo.gl/a2ADrpc7j9Rc7UBQ7",
+    "original": "https://maps.app.goo.gl/a2ADrpc7j9Rc7UBQ7"
   }
 ];
 

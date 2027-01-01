@@ -1,6 +1,6 @@
 // Public stop IDs from data.js. Keep this allowlist aligned with the map.
 const stops = new Set([
-  ...[2, 3, 7, 9, 12, 15, 16, 17, 19, 20, 21, 22, 24, 25, 27, 28, 29, 30,
+  ...[2, 3, 7, 9, 12, 15, 16, 17, 20, 21, 22, 24, 25, 27, 28, 29, 30,
     32, 33, 35, 37, 39, 40, 41, 43, 46, 47, 48, 49, 50, 52].map(id => `crib-${id}`),
   "lights-holi-rangao", "lights-chauriwadi-atodiwadi", "lights-digha-cross", "lights-sagarshet-wadi"
 ]);
