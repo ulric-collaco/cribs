@@ -65,6 +65,7 @@ window.cribs = [
     "id": 17,
     "name": "Gaiwadi Village",
     "photo": {"src":"assets/crib-photos/gaiwadi-village.webp"},
+    "gallery": [{"src":"assets/crib-photos/gaiwadi-village-2.jpg","alt":"Gaiwadi Village Nativity crib illuminated at night"}],
     "coords": [
       72.7964307,
       19.3527874
