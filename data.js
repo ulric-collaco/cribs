@@ -323,6 +323,7 @@ window.cribs = [
   {
     "id": 54,
     "name": "Katol Wadi",
+    "photo": {"src":"assets/crib-photos/katol-wadi.jpg","alt":"Katol Wadi floating Nativity crib with illuminated rosary, tree, star, and candles over water"},
     "coords": [72.7890174, 19.3589722],
     "maps": "https://maps.app.goo.gl/a2ADrpc7j9Rc7UBQ7",
     "original": "https://maps.app.goo.gl/a2ADrpc7j9Rc7UBQ7"
