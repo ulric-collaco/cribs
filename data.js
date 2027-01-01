@@ -175,6 +175,7 @@ window.cribs = [
     "id": 30,
     "name": "Holbhatwadi Village Crib",
     "photo": {"src":"assets/crib-photos/holbhatwadi.webp"},
+    "gallery": [{"src":"assets/crib-photos/holbhatwadi-2.jpg","alt":"Holbhatwadi Village Crib illuminated at night"}],
     "aliases": ["Holbhat Wadi", "Remedy"],
     "coords": [72.798694, 19.351193],
     "maps": "https://www.google.com/maps/search/?api=1&query=19.351193%2C72.798694"
