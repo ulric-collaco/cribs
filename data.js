@@ -105,13 +105,6 @@ window.cribs = [
     "original": "https://www.google.com/maps/dir/19.3771087,72.8146971/19.3615685,72.7874732/@19.3681798,72.7819197,14z/data=!4m5!4m4!1m1!4e1!1m0!3e9"
   },
   {
-    "id": 22,
-    "name": "Malewadi",
-    "photo": {"src":"assets/crib-photos/malewadi.webp"},
-    "coords": [72.7922472, 19.3530215],
-    "maps": "https://www.google.com/maps/search/?api=1&query=19.3530215%2C72.7922472"
-  },
-  {
     "id": 24,
     "name": "Vakhare Wadi",
     "photo": {"src":"assets/crib-photos/vakhare-wadi.webp"},
@@ -159,6 +152,7 @@ window.cribs = [
     "id": 29,
     "name": "PBZ crib",
     "photo": {"src":"assets/crib-photos/pbz-crib.jpg", "alt":"The illuminated PBZ crib and miniature village"},
+    "gallery": [{"src":"assets/crib-photos/pbz-crib-2.jpg", "alt":"Wide view of the illuminated PBZ crib and Nativity scene beneath glowing clouds"}],
     "aliases": [
       "Punadi–Balodi–Zalodi",
       "Punadi Balodi Zalodi",
@@ -331,6 +325,13 @@ window.cribs = [
     "coords": [72.7890174, 19.3589722],
     "maps": "https://maps.app.goo.gl/a2ADrpc7j9Rc7UBQ7",
     "original": "https://maps.app.goo.gl/a2ADrpc7j9Rc7UBQ7"
+  },
+  {
+    "id": 55,
+    "name": "Gaitalav",
+    "photo": {"src":"assets/crib-photos/gaitalav.jpg","alt":"Gaitalav illuminated miniature Christmas crib at night"},
+    "coords": [72.7897672, 19.3550815],
+    "maps": "https://www.google.com/maps/search/?api=1&query=19.3550815%2C72.7897672"
   }
 ];
 
