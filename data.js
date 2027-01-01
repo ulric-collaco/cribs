@@ -65,7 +65,7 @@ window.cribs = [
     "id": 17,
     "name": "Gaiwadi Village",
     "photo": {"src":"assets/crib-photos/gaiwadi-village.webp"},
-    "gallery": [{"src":"assets/crib-photos/gaiwadi-village-2.jpg","alt":"Gaiwadi Village Nativity crib illuminated at night"}],
+    "gallery": [{"src":"assets/crib-photos/gaiwadi-village-2.webp","alt":"Gaiwadi Village Nativity crib illuminated at night"}],
     "coords": [
       72.7964307,
       19.3527874
@@ -153,7 +153,7 @@ window.cribs = [
     "id": 29,
     "name": "PBZ crib",
     "photo": {"src":"assets/crib-photos/pbz-crib.jpg", "alt":"The illuminated PBZ crib and miniature village"},
-    "gallery": [{"src":"assets/crib-photos/pbz-crib-2.jpg", "alt":"Wide view of the illuminated PBZ crib and Nativity scene beneath glowing clouds"}],
+    "gallery": [{"src":"assets/crib-photos/pbz-crib-2.webp", "alt":"Wide view of the illuminated PBZ crib and Nativity scene beneath glowing clouds"}],
     "aliases": [
       "Punadi–Balodi–Zalodi",
       "Punadi Balodi Zalodi",
@@ -170,7 +170,7 @@ window.cribs = [
     "id": 30,
     "name": "Holbhatwadi Village Crib",
     "photo": {"src":"assets/crib-photos/holbhatwadi.webp"},
-    "gallery": [{"src":"assets/crib-photos/holbhatwadi-2.jpg","alt":"Holbhatwadi Village Crib illuminated at night"}],
+    "gallery": [{"src":"assets/crib-photos/holbhatwadi-2.webp","alt":"Holbhatwadi Village Crib illuminated at night"}],
     "aliases": ["Holbhat Wadi", "Remedy"],
     "coords": [72.798694, 19.351193],
     "maps": "https://www.google.com/maps/search/?api=1&query=19.351193%2C72.798694"
@@ -249,8 +249,8 @@ window.cribs = [
   {
     "id": 41,
     "name": "Loni Basrodi Wadi",
-    "photo": {"src":"assets/crib-photos/loni-basrodi-wadi-1.jpg", "alt":"Loni Basrodi Wadi crib illuminated beside the water"},
-    "gallery": [{"src":"assets/crib-photos/loni-basrodi-wadi-2.jpg", "alt":"A wider view of the lights and crib at Loni Basrodi Wadi"}],
+    "photo": {"src":"assets/crib-photos/loni-basrodi-wadi-1.webp", "alt":"Loni Basrodi Wadi crib illuminated beside the water"},
+    "gallery": [{"src":"assets/crib-photos/loni-basrodi-wadi-2.webp", "alt":"A wider view of the lights and crib at Loni Basrodi Wadi"}],
     "coords": [72.7933985, 19.3664834],
     "maps": "https://maps.app.goo.gl/rNS4NwhgWdVGR7A49?g_st=ac",
     "original": "https://maps.app.goo.gl/rNS4NwhgWdVGR7A49?g_st=ac"
@@ -323,7 +323,7 @@ window.cribs = [
   {
     "id": 54,
     "name": "Katol Wadi",
-    "photo": {"src":"assets/crib-photos/katol-wadi.jpg","alt":"Katol Wadi floating Nativity crib with illuminated rosary, tree, star, and candles over water"},
+    "photo": {"src":"assets/crib-photos/katol-wadi.webp","alt":"Katol Wadi floating Nativity crib with illuminated rosary, tree, star, and candles over water"},
     "coords": [72.7890174, 19.3589722],
     "maps": "https://maps.app.goo.gl/a2ADrpc7j9Rc7UBQ7",
     "original": "https://maps.app.goo.gl/a2ADrpc7j9Rc7UBQ7"
@@ -331,7 +331,7 @@ window.cribs = [
   {
     "id": 55,
     "name": "Gaitalav",
-    "photo": {"src":"assets/crib-photos/gaitalav.jpg","alt":"Gaitalav illuminated miniature Christmas crib at night"},
+    "photo": {"src":"assets/crib-photos/gaitalav.webp","alt":"Gaitalav illuminated miniature Christmas crib at night"},
     "coords": [72.7897672, 19.3550815],
     "maps": "https://www.google.com/maps/search/?api=1&query=19.3550815%2C72.7897672"
   }
