@@ -74,14 +74,6 @@ window.cribs = [
     "original": "https://www.google.com/maps/dir/19.3771087,72.8146971/19.3527874,72.7964307/@19.3655288,72.7865629,14z/data=!3m1!4b1!4m5!4m4!1m1!4e1!1m0!3e9"
   },
   {
-    "id": 16,
-    "name": "Our Lady of Grace Cathedral Crib",
-    "aliases": ["Papdy Cathedral Crib", "Papdi"],
-    "coords": [72.811939, 19.350974],
-    "maps": "https://www.google.com/maps/search/?api=1&query=19.350974%2C72.811939",
-    "placeNote": "The pin marks the cathedral grounds in Papdy."
-  },
-  {
     "id": 20,
     "name": "Holy Spirit Church Crib",
     "coords": [
@@ -109,6 +101,7 @@ window.cribs = [
     "id": 24,
     "name": "Vakhare Wadi",
     "photo": {"src":"assets/crib-photos/vakhare-wadi.webp"},
+    "gallery": [{"src":"assets/crib-photos/vakhare-wadi-2.webp","alt":"Vakhare Wadi miniature Bethlehem village and Nativity crib with numbered scenes"}],
     "coords": [
       72.8068418,
       19.3569137
