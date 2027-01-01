@@ -100,8 +100,7 @@ window.cribs = [
   {
     "id": 24,
     "name": "Vakhare Wadi",
-    "photo": {"src":"assets/crib-photos/vakhare-wadi.webp"},
-    "gallery": [{"src":"assets/crib-photos/vakhare-wadi-2.webp","alt":"Vakhare Wadi miniature Bethlehem village and Nativity crib with numbered scenes"}],
+    "photo": {"src":"assets/crib-photos/vakhare-wadi-2.webp","alt":"Vakhare Wadi miniature Bethlehem village and Nativity crib with numbered scenes"},
     "coords": [
       72.8068418,
       19.3569137
